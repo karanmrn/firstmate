@@ -1,0 +1,11 @@
+{
+  "head": "4319c29683e2e6dad2943fe7f19b33fd7141e5d8",
+  "patch_sha256": "89b847be6f37eed422725820f2a120e453d7e5c502acf354974b71071f4e59cc",
+  "modified_file_sha256": {
+    ".agents/skills/bearings/assets/board-template.html": "db13cc5477d0f7a74257df247002992a40dd0bfe8c7d7c3abdb545799027bbc0",
+    "bin/fm-hermes-process-lib.sh": "d0f35ba75b719225c090106d13bce01251ffafe9776b7255ed76e760c60009ae",
+    "bin/fm-test-run.sh": "f030d3a5b9c70f0ed4c52d9437433efe8c2434d9c35f063346792de8c70fdf53",
+    "tests/fm-hermes-harness.test.sh": "6bc420bb1d488d4d9b5f8b21e8a964ddc5bc6d08f7548df6800468880aa738b8",
+    "tests/fm-watch-triage-pause.test.sh": "148a0b3757b961bc296375b64a3f7dab42770f8d8b4c925ceea3681ea2e88b20"
+  }
+}

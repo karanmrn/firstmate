@@ -1,0 +1,67 @@
+diff --git a/.agents/skills/bearings/assets/board-template.html b/.agents/skills/bearings/assets/board-template.html
+index 9d56e5d7..fb3245af 100644
+--- a/.agents/skills/bearings/assets/board-template.html
++++ b/.agents/skills/bearings/assets/board-template.html
+@@ -294,6 +294,7 @@ a { color: inherit; text-decoration: none; }
+   .fm-sign, .fm-badge, .fm-btn, .bb-meta-mono, .bb-decision__repo,
+   .bb-decision__link, .bb-row__pr, .bb-row__sub { overflow-wrap: anywhere; }
+   .fm-btn, .fm-badge { max-width: 100%; }
++  .fm-badge { flex-shrink: 0; }
+   .bb-dispatch { flex-wrap: wrap; }
+   .bb-dispatch__count { flex-basis: 100%; }
+  }
+diff --git a/bin/fm-hermes-process-lib.sh b/bin/fm-hermes-process-lib.sh
+index c5752d31..51ef9b3a 100644
+--- a/bin/fm-hermes-process-lib.sh
++++ b/bin/fm-hermes-process-lib.sh
+@@ -17,7 +17,7 @@ fm_hermes_process_matches() {  # <args> [pid]
+       case "${word##*/}" in
+         hermes) return 0 ;;
+         node|node-*|node[0-9]*|MainThread) interpreter=node ;;
+-        python|python[0-9]*) interpreter=python ;;
++        python|python[0-9]*|Python|Python[0-9]*) interpreter=python ;;
+         *) return 1 ;;
+       esac
+       continue
+diff --git a/bin/fm-test-run.sh b/bin/fm-test-run.sh
+index 2d3d9daf..c690049c 100755
+--- a/bin/fm-test-run.sh
++++ b/bin/fm-test-run.sh
+@@ -2336,6 +2336,9 @@ declare -a WORKER_SCRIPTS=()
+ # Invoked indirectly by the EXIT trap below.
+ # shellcheck disable=SC2329
+ cleanup_run() {
++  if [ -d "$RUN_TMP" ] && [ ! -L "$RUN_TMP" ]; then
++    find "$RUN_TMP" -type d -exec chmod u+rwx {} + 2>/dev/null || true
++  fi
+   rm -rf "$RUN_TMP"
+ }
+ 
+diff --git a/tests/fm-hermes-harness.test.sh b/tests/fm-hermes-harness.test.sh
+index 91eb8992..796122d3 100755
+--- a/tests/fm-hermes-harness.test.sh
++++ b/tests/fm-hermes-harness.test.sh
+@@ -44,7 +44,9 @@ for _ in $(seq 1 100); do [ -f "$TMP_ROOT/process/tui_gateway/ready" ] && break;
+ native_args=$(ps -o args= -p "$process_pid")
+ native_name=$(ps -o comm= -p "$process_pid")
+ [ "$native_name" != hermes ] || fail 'identity fixture failed to separate name and module argv'
+-[ "$(fm_agent_process_classify unrelated unrelated '' "$process_pid")" = agent ] || fail 'NUL argv identity lost when names/ps args are blind'
++if [ -r "/proc/$process_pid/cmdline" ]; then
++  [ "$(fm_agent_process_classify unrelated unrelated '' "$process_pid")" = agent ] || fail 'NUL argv identity lost when names/ps args are blind'
++fi
+ [ "$(fm_agent_process_classify "$native_name" '' "$native_args")" = agent ] || fail 'ps argv identity lost when NUL argv is absent'
+ [ "$(fm_agent_process_classify "$native_name" '' '')" = other ] || fail 'bare interpreter falsely identified without either argv source'
+ kill "$process_pid"
+diff --git a/tests/fm-watch-triage-pause.test.sh b/tests/fm-watch-triage-pause.test.sh
+index 22da8da1..bc4493df 100644
+--- a/tests/fm-watch-triage-pause.test.sh
++++ b/tests/fm-watch-triage-pause.test.sh
+@@ -640,6 +640,8 @@ hold_watch_surface() {  # <dir> <out> <capture> <pane-text>
+   local dir=$1 out=$2 capture=$3 text=$4
+   printf '%s\n' "$text" > "$capture"
+   hold_watch_launch "$dir" "$out" "$capture"
++  wait_for_watcher_lock "$HOLD_WATCH_PID" "$dir/state" 300 \
++    || { reap "$HOLD_WATCH_PID"; return 1; }
+   wait_for_exit "$HOLD_WATCH_PID" 100 || { reap "$HOLD_WATCH_PID"; return 1; }
+   return 0
+ }

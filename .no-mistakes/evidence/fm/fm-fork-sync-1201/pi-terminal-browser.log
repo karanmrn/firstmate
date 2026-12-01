@@ -1,0 +1,12 @@
+page:
+  title: Captured Pi Calm terminal
+  url: "file://~/.no-mistakes/evidence/01M8RWG94KXQKGJKTW0X5T9QYN/pi-calm-terminal.html"
+  refs: 4
+snapshot:
+uid=g4:1_0 RootWebArea "Captured Pi Calm terminal" url="file://~/.no-mistakes/evidence/01M8RWG94KXQKGJKTW0X5T9QYN/pi-calm-terminal.html"
+  uid=g4:1_1 heading "Captured Pi Calm terminal" level="1"
+  uid=g4:1_2 "Real Pi 1.7.0, 40 rows × 120 columns. Calm spaceship enabled. This replays the terminal bytes captured during this validation. No model request was submitted."
+  uid=g4:1_3 textbox "Terminal input"
+help[2]:
+  Run `chrome-devtools-axi fill @g4:1_3 "text"` to fill the "Terminal input" field
+  Use `chrome-devtools-axi eval <expr>` for JS expressions. For multi-statement code, pass a function: `eval "() => { ...; return result }"`

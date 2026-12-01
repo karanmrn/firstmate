@@ -1,0 +1,200 @@
+$ bash bin/fm-brief.sh issue-link example --mode no-mistakes --closes 42
+scaffolded: {run-worktree}/.test-lab/home/data/issue-link/brief.md (ship, mode=no-mistakes; replace {TASK} and {FIRSTMATE_SPEC})
+
+exit=0
+
+$ bash bin/fm-brief.sh bad-issue example --mode no-mistakes --closes 0
+error: fm-brief.sh --closes: closes '0' is not a positive issue number
+
+exit=1
+
+$ bash bin/fm-brief.sh scout-issue example --scout --closes 42
+error: --closes applies only to ship briefs; a scout publishes nothing and a charter is not a delivery contract
+
+exit=1
+
+$ bash bin/fm-brief.sh plain-issue example --mode no-mistakes
+scaffolded: {run-worktree}/.test-lab/home/data/plain-issue/brief.md (ship, mode=no-mistakes; replace {TASK} and {FIRSTMATE_SPEC})
+
+exit=0
+
+The emitted brief carries issue 42 and the build-methodology section. Invalid or scout issue links are refused. No implicit issue link is added.
+
+$ bash bin/fm-session-start.sh --reemit
+RE-EMIT CUE: this re-emit prints each bulky section as a pointer to its file, so it
+stays small. Read a pointed file only when this turn needs that section. If the harness
+still saved this output to a file, read that file through its WAKE QUEUE section first.
+
+================================================================================
+SESSION START (CONTEXT RE-EMIT) - {run-worktree}/.test-lab/home
+================================================================================
+This session already took the helm at its own startup and has only lost its
+context. Lock ownership is re-verified and the durable records below are
+reprinted or pointed to, but the sweeps startup already reconciled - project clone refresh,
+secondmate convergence and liveness, pending remote handoff
+retry, X-mode artifact writes, and stale Herdr child cleanup - are NOT repeated.
+Queued wakes ARE still drained: they arrived after startup and are this turn work.
+
+LOCK
+--------------------------------------------------------------------------------
+lock acquired: harness pid 23289
+
+HOME ROLE
+--------------------------------------------------------------------------------
+fm-role: user (default)
+
+BOOTSTRAP
+--------------------------------------------------------------------------------
+(silent - all good)
+
+WAKE QUEUE
+--------------------------------------------------------------------------------
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  20 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+================================================================================
+SUPERVISION OPERATING INSTRUCTIONS - primary harness: codex
+================================================================================
+Not reprinted in a context re-emit; print them before arming, repairing, or ending a
+turn with work under way: FM_HOME={run-worktree}/.test-lab/home {run-worktree}/bin/fm-supervision-instructions.sh --harness codex --read-only 0 --afk 0 --afk-mode away --x-mode 0
+
+================================================================================
+READ-ONCE CONTRACT
+================================================================================
+This context re-emit prints the lock, wake queue, away posture, and network
+checks in full, and every bulky section below as a one-line pointer to its file.
+Read a pointed file only when this turn needs that section, never all of them
+at once, and do NOT bulk-read data/backlog.md or state/*.status.
+If a STARTUP TRUNCATED banner names a stage, that stage never ran: reconcile it.
+
+================================================================================
+FLEET STATE
+================================================================================
+
+data/backlog.md
+--------------------------------------------------------------------------------
+not reprinted in a context re-emit; read {run-worktree}/.test-lab/home/data/backlog.md (or bin/fm-tasks-axi.sh list) when this turn needs the backlog
+
+Work under way (state/*.meta)
+--------------------------------------------------------------------------------
+Per task, only its endpoint is reprinted in a context re-emit. Its fields are in
+{run-worktree}/.test-lab/home/state/<id>.meta and its wake-EVENT history in <id>.status (bin/fm-crew-state.sh <id>
+owns current state); read one only when this turn needs it.
+
+--- lane-000 ---
+endpoint: unknown (no window recorded)
+
+--- lane-001 ---
+endpoint: unknown (no window recorded)
+
+--- lane-002 ---
+endpoint: unknown (no window recorded)
+
+--- lane-003 ---
+endpoint: unknown (no window recorded)
+
+--- lane-004 ---
+endpoint: unknown (no window recorded)
+
+--- lane-005 ---
+endpoint: unknown (no window recorded)
+
+--- lane-006 ---
+endpoint: unknown (no window recorded)
+
+--- lane-007 ---
+endpoint: unknown (no window recorded)
+
+--- lane-008 ---
+endpoint: unknown (no window recorded)
+
+--- lane-009 ---
+endpoint: unknown (no window recorded)
+
+--- lane-010 ---
+endpoint: unknown (no window recorded)
+
+--- lane-011 ---
+endpoint: unknown (no window recorded)
+
+--- lane-012 ---
+endpoint: unknown (no window recorded)
+
+--- lane-013 ---
+endpoint: unknown (no window recorded)
+
+--- lane-014 ---
+endpoint: unknown (no window recorded)
+
+--- lane-015 ---
+endpoint: unknown (no window recorded)
+
+--- lane-016 ---
+endpoint: unknown (no window recorded)
+
+--- lane-017 ---
+endpoint: unknown (no window recorded)
+
+--- lane-018 ---
+endpoint: unknown (no window recorded)
+
+--- lane-019 ---
+endpoint: unknown (no window recorded)
+
+Orphan status logs (state/*.status without matching .meta)
+--------------------------------------------------------------------------------
+Only ids are reprinted in a context re-emit; each log is {run-worktree}/.test-lab/home/state/<id>.status.
+(none)
+
+AFK
+--------------------------------------------------------------------------------
+absent
+
+================================================================================
+NETWORK CHECKS
+================================================================================
+completed off the startup path in 1s: GitHub authentication.
+(silent - no problems found)
+
+================================================================================
+CONTEXT
+================================================================================
+
+data/projects.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/secondmates.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/captain.md
+--------------------------------------------------------------------------------
+not reprinted in a context re-emit; read {run-worktree}/.test-lab/home/data/captain.md before work it governs
+
+data/captain-shared.md (shared, main-authoritative, read-only in secondmate homes)
+--------------------------------------------------------------------------------
+ABSENT
+
+data/learnings.md
+--------------------------------------------------------------------------------
+not reprinted in a context re-emit; read {run-worktree}/.test-lab/home/data/learnings.md before work it governs
+
+================================================================================
+NEXT STEP
+================================================================================
+Print the supervision instructions with the command in the
+SUPERVISION OPERATING INSTRUCTIONS section above, then follow them for harness 'codex'.
+This script never starts supervision itself.
+
+The digest above is complete for this session start. The READ-ONCE CONTRACT
+section near the top of it governs what may still be read from disk.
+
+exit=0
+
+Real startup --reemit produced 7598 characters with pointers for 800 preference lines, 150 tasks and 1000 status lines.

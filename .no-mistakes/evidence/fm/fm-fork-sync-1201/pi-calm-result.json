@@ -1,0 +1,24 @@
+{
+  "command": [
+    "pi",
+    "--approve",
+    "--offline",
+    "--no-session",
+    "--no-extensions",
+    "--no-skills",
+    "--no-prompt-templates",
+    "--no-context-files",
+    "--no-mcp",
+    "--tui-mode",
+    "regular",
+    "-e",
+    "{run-worktree}/.pi/extensions/fm-calm.ts"
+  ],
+  "grid": [
+    40,
+    120
+  ],
+  "exit": 0,
+  "config": "on\n",
+  "bytes": 22865
+}

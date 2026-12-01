@@ -1,0 +1,6 @@
+FM_TEST_BEGIN 2026-12-01T14:14:36Z tests/fm-brief.test.sh family=pure-contract-unit expected_gate_skip=none
+Created disposable read-only hook directory.
+FM_TEST_END 2026-12-01T14:14:37Z tests/fm-brief.test.sh exit=0 duration_ms=96 gate_skip=false
+FM_TEST_SUMMARY total=1 failed=0 skipped_gate=0 duration_ms=2852
+FM_TEST_SUMMARY_FAMILY family=pure-contract-unit count=1 duration_ms=96 failed=0
+FM_TEST_SLOWEST rank=1 script=tests/fm-brief.test.sh duration_ms=96

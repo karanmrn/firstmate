@@ -1,0 +1,51 @@
+$ bash bin/fm-lab-home.sh create {run-worktree}/.test-lab/safety-home2
+{run-worktree}/.test-lab/safety-home2
+exit=0
+
+$ git init -q -b main {run-worktree}/.test-lab/safety-project2
+exit=0
+
+$ git -C {run-worktree}/.test-lab/safety-project2 add proof.txt
+exit=0
+
+$ git -C {run-worktree}/.test-lab/safety-project2 -c user.name=Fixture -c user.email=fixture@example.invalid commit -qm base
+exit=0
+
+$ git -C {run-worktree}/.test-lab/safety-project2 checkout -qb fm/owner
+exit=0
+
+$ bash bin/fm-park.sh park waiter
+fm-park: refusing to park waiter: the worker declared a wait for its own running job (paused [wait=job])
+exit=1
+
+$ bash bin/fm-park.sh park waiter
+fm-park: refusing to park waiter: the worker declared a wait for its own running job (paused [wait=job])
+exit=1
+
+$ git -C {run-worktree}/.test-lab/safety-project2 rev-parse HEAD
+d2695e8cdca3310366ed96be28591313e4c787f8
+exit=0
+
+$ bash bin/fm-teardown.sh stale
+teardown stale complete (window fm-lab-safety:fm-stale, worktree {run-worktree}/.test-lab/safety-project2)
+Backlog: stale just finished (config/backlog-backend selects manual editing). Update {run-worktree}/.test-lab/safety-home2/data/backlog.md - move stale to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.test-lab/safety-home2
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  2 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+teardown: refusing to return, reset, or clean worktree {run-worktree}/.test-lab/safety-project2; task owner still records it
+exit=0
+
+$ git -C {run-worktree}/.test-lab/safety-project2 rev-parse HEAD
+d2695e8cdca3310366ed96be28591313e4c787f8
+exit=0
+
+$ git -C {run-worktree}/.test-lab/safety-project2 branch --show-current
+fm/owner
+exit=0
+
+The real park command rejected both own-job waits before forge access. The real teardown removed only the stale record and preserved its neighbour, branch, head and data with reclaim enabled.

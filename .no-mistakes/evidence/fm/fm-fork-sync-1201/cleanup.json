@@ -1,0 +1,9 @@
+{
+  "manual_lab_removed": true,
+  "temporary_selectors_removed": true,
+  "browser_stop": "status: stopped",
+  "pi_exit": 0,
+  "herdr_server_started": false,
+  "legacy_interrupted_run_cleanup": "The interrupted run temporary directory was removed.",
+  "remaining_manual_lab_processes": []
+}

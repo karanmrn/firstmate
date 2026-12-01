@@ -1,0 +1,5 @@
+{
+  "runner_sha256": "f030d3a5b9c70f0ed4c52d9437433efe8c2434d9c35f063346792de8c70fdf53",
+  "copied_runner_matches_current_source": true,
+  "synthetic_test_input": "#!/usr/bin/env bash\nset -eu\nprintf '%s\\n' \"$TMPDIR\" > \"$FM_TEST_RESULT_POINTER\"\nmkdir -p \"$TMPDIR/readonly-hooks\"\nprintf 'synthetic hook\\n' > \"$TMPDIR/readonly-hooks/pre-commit\"\nchmod 0555 \"$TMPDIR/readonly-hooks\"\nprintf 'Created disposable read-only hook directory.\\n'\nln -s \"$FM_TEST_PROTECTED_DIR\" \"$TMPDIR/protected-link\"\n"
+}

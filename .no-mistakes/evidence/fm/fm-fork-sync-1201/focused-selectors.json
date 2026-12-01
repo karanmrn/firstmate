@@ -1,0 +1,31 @@
+{
+  "catalogue": [
+    "test_codex_threads_model_and_effort",
+    "test_codex_max_effort_catalog"
+  ],
+  "startup": [
+    "test_reemit_skips_startup_sweeps_but_keeps_the_wake_drain",
+    "test_reemit_fits_the_hook_output_cap_and_points_to_bulky_sections",
+    "test_reemit_supervision_command_runs_from_a_home_path_with_a_space",
+    "test_reemit_keeps_repair_ownership_with_the_lock_holder"
+  ],
+  "cleanup": [
+    "test_returned_pool_slot_is_destroyed_when_opted_in",
+    "test_unmerged_pool_slot_is_kept_after_destroy_skip",
+    "test_pool_slot_is_kept_by_default_without_opt_in",
+    "test_shared_slot_live_endpoint_keeps_worktree",
+    "test_shared_slot_different_branch_keeps_worktree",
+    "test_shared_slot_dead_same_branch_still_returns",
+    "test_shared_slot_unpushed_other_branch_still_cleans_stale_task",
+    "test_shared_slot_dead_same_branch_unpushed_still_refuses"
+  ],
+  "selection_method": "Disposable copies loaded the existing test definitions and called only these named functions. The temporary copies were removed after completion.",
+  "watcher": [
+    "test_open_captain_call_bounds_stale_churn",
+    "test_stale_churn_without_a_captain_call_still_alarms",
+    "test_failed_wake_append_does_not_arm_the_captain_hold_throttle",
+    "test_reheld_captain_call_starts_its_own_resurface_window",
+    "test_pending_park_record_still_rechecks_an_overdue_declared_wait",
+    "test_confirmed_park_record_keeps_an_overdue_declared_wait_quiet"
+  ]
+}

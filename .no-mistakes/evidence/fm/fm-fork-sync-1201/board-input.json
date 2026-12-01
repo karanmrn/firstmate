@@ -1,0 +1,46 @@
+{
+  "schema": "fm-bearings-board.v1",
+  "home": "Isolated fork-sync lab",
+  "generated": "2026-12-01T13:45:00Z",
+  "prs_live": false,
+  "captains_call": [
+    {
+      "key": "narrow-board",
+      "type": "decision",
+      "repo": "example/project-with-a-long-repository-name",
+      "title": "Review the narrow-screen board and its long content",
+      "about": "Synthetic local fixture for the actual board renderer.",
+      "decide": "Choose the next step after reviewing this board.",
+      "options": [
+        {
+          "value": "continue",
+          "label": "Continue with the current plan"
+        },
+        {
+          "value": "revise",
+          "label": "Revise the proposed work"
+        }
+      ]
+    }
+  ],
+  "underway": [
+    {
+      "id": "long-task",
+      "name": "Long task with several words and a long repository name",
+      "repo": "example/long-project-name",
+      "state": "working",
+      "doing": "Checking that narrow screens retain readable content without horizontal scrolling.",
+      "kind": "ship"
+    }
+  ],
+  "landed": [],
+  "charted": [
+    {
+      "id": "next-task",
+      "repo": "example/project",
+      "title": "A queued task with a deliberately long title for narrow screens",
+      "reason": "Synthetic verification input",
+      "dispatchable": true
+    }
+  ]
+}

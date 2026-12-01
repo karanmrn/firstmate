@@ -1,0 +1,14 @@
+{
+  "head": "4319c29683e2e6dad2943fe7f19b33fd7141e5d8",
+  "parents": [
+    "ed0f290b38c9e054687b140cc50842a3660f5835",
+    "8bfcc8832d002f6d864d0ecd1454b2ee41f96808"
+  ],
+  "new_upstream_commits": 29,
+  "ancestry_verified": true,
+  "skills_present": {
+    "agent-merge-conflict-arbiter": true,
+    "one-three-one-rule": true
+  },
+  "tested_patch_sha256": "89b847be6f37eed422725820f2a120e453d7e5c502acf354974b71071f4e59cc"
+}

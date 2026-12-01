@@ -1,0 +1,7 @@
+FM_TEST_BEGIN 2026-12-01T14:07:16Z tests/fm-watch-triage-pause.test.sh family=watcher-wake-lock expected_gate_skip=none
+ok - a wake that never reached the durable queue arms no re-surface throttle
+FM_TEST_END 2026-12-01T14:07:45Z tests/fm-watch-triage-pause.test.sh exit=0 duration_ms=28355 gate_skip=false
+FM_TEST_SUMMARY total=1 failed=0 skipped_gate=0 duration_ms=28606
+FM_TEST_SUMMARY_FAMILY family=watcher-wake-lock count=1 duration_ms=28355 failed=0
+FM_TEST_SLOWEST rank=1 script=tests/fm-watch-triage-pause.test.sh duration_ms=28355
+fm-test-run: wrote timing artifact: ~/.no-mistakes/evidence/01M8RWG94KXQKGJKTW0X5T9QYN/test_failed_wake_append_does_not_arm_the_captain_hold_throttle.json

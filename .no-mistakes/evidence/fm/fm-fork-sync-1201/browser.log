@@ -1,0 +1,53 @@
+page:
+  title: Bearings - fleet board
+  url: "file://~/.no-mistakes/evidence/01M8RWG94KXQKGJKTW0X5T9QYN/board.html"
+  refs: 44
+snapshot:
+uid=g1:1_0 RootWebArea "Bearings - fleet board" url="file://~/.no-mistakes/evidence/01M8RWG94KXQKGJKTW0X5T9QYN/board.html"
+  uid=g1:1_1 banner
+    uid=g1:1_2 "bearings"
+  uid=g1:1_3 main
+    uid=g1:1_4 "1"
+    uid=g1:1_5 "NEED YOU"
+    uid=g1:1_6 "1"
+    uid=g1:1_7 "UNDERWAY"
+    uid=g1:1_8 "0"
+    uid=g1:1_9 "LANDED RECENTLY"
+    uid=g1:1_10 "1"
+    uid=g1:1_11 "CHARTED NEXT"
+    uid=g1:1_12 "CAPTAIN'S CALL"
+    uid=g1:1_13 "1 ITEM WAIT ON YOU, CAPTAIN"
+    uid=g1:1_14 "DECISION"
+    uid=g1:1_15 "example/project-with-a-long-repository-name"
+    uid=g1:1_16 heading "Review the narrow-screen board and its long content" level="3"
+    uid=g1:1_17 "ABOUT"
+    uid=g1:1_18 "Synthetic local fixture for the actual board renderer."
+    uid=g1:1_19 "DECIDE"
+    uid=g1:1_20 "Choose the next step after reviewing this board."
+    uid=g1:1_21 form
+      uid=g1:1_22 radio "Continue with the current plan"
+      uid=g1:1_23 "Continue with the current plan"
+      uid=g1:1_24 radio "Revise the proposed work"
+      uid=g1:1_25 "Revise the proposed work"
+      uid=g1:1_26 button "Queue answer"
+    uid=g1:1_27 "card 1 of 1"
+    uid=g1:1_28 button "Previous card" disableable disabled
+    uid=g1:1_29 button "Next card" disableable disabled
+    uid=g1:1_30 "CHARTED NEXT"
+    uid=g1:1_31 checkbox "Pick next-task for dispatch"
+    uid=g1:1_32 "A queued task with a deliberately long title for narrow screens"
+    uid=g1:1_33 "Synthetic verification input · example/project"
+    uid=g1:1_34 "WAITING"
+    uid=g1:1_35 "PICK QUEUED WORK TO DISPATCH"
+    uid=g1:1_36 button "Queue dispatch order" disableable disabled
+    uid=g1:1_37 "UNDERWAY"
+    uid=g1:1_38 "WORKING"
+    uid=g1:1_39 "Long task with several words and a long repository name"
+    uid=g1:1_40 "Checking that narrow screens retain readable content without horizontal scrolling. · ship · example/long-project-name"
+    uid=g1:1_41 "RECENTLY LANDED"
+    uid=g1:1_42 "No recent completions are in the current baseline."
+    uid=g1:1_43 "fm-bearings-board.v1 · 2026-12-01T13:45:00Z"
+help[3]:
+  Run `chrome-devtools-axi click @g1:1_26` to click the "Queue answer" button
+  Run `chrome-devtools-axi scroll down` to scroll down
+  Use `chrome-devtools-axi eval <expr>` for JS expressions. For multi-statement code, pass a function: `eval "() => { ...; return result }"`

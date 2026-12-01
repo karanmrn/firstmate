@@ -1,0 +1,21 @@
+FM_TEST_BEGIN 2026-12-01T13:48:05Z tests/fm-watch-triage-pause.test.sh family=watcher-wake-lock expected_gate_skip=none
+1..52
+ok - all four required captain-hold tests fail when tasks-axi is unavailable
+ok - a not-provably-working non-terminal stale is surfaced immediately (never left to wait out the timer)
+ok - a declared pause is absorbed on first sight, then re-surfaced as a recheck past the threshold, never wedge-escalated
+ok - declared waits surface unreported gates and terminal runs once, while working runs and answered gates keep the pause cadence on idle and busy paths
+ok - without config/paused-wait-supersession superseding states keep the declared-wait cadence and spend no extra crew-state read
+ok - with the away-mode flag present an armed busy paused worker at a human gate behaves exactly as with the flag absent: no superseded wake and no crew-state read
+ok - exited declared-pause and captain-held panes use bounded pause cadence while a live decision gate still surfaces once
+ok - own-work waits keep one first alert, then bounded rechecks without wedges; undeclared idle still alarms
+ok - absorbed paused and captain-held replacements each start their own re-surface cadence
+ok - a parked live worker surfaces once, absorbs pane churn for the whole re-surface window, then re-surfaces when it elapses
+ok - a live paused worker stays absorbed until its declared time, then rechecks
+wait_for_exit: owned pid 53134 exceeded 100 polls; sending TERM
+53134 46293 S    bash {run-worktree}/bin/fm-watch.sh
+not ok - [held-delivery] held work did not re-surface once its re-surface window elapsed
+FM_TEST_END 2026-12-01T13:57:52Z tests/fm-watch-triage-pause.test.sh exit=1 duration_ms=586844 gate_skip=false
+FM_TEST_SUMMARY total=1 failed=1 skipped_gate=0 duration_ms=587001
+FM_TEST_SUMMARY_FAMILY family=watcher-wake-lock count=1 duration_ms=586844 failed=1
+FM_TEST_SLOWEST rank=1 script=tests/fm-watch-triage-pause.test.sh duration_ms=586844
+fm-test-run: wrote timing artifact: ~/.no-mistakes/evidence/01M8RWG94KXQKGJKTW0X5T9QYN/watcher-recheck.json

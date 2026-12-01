@@ -1,0 +1,40 @@
+{
+  "families": [
+    {
+      "count": 2,
+      "duration_ms": 1401287,
+      "failed": 1,
+      "name": "backend-dispatch"
+    }
+  ],
+  "finished_at": "2026-12-01T14:05:26Z",
+  "run_id": "fm-test-run-1796132525390-57705",
+  "scripts": [
+    {
+      "duration_ms": 1200086,
+      "exit": 124,
+      "expected_gate_skip": "none",
+      "family": "backend-dispatch",
+      "gate_skip": false,
+      "gate_skip_reason": "",
+      "path": "tests/fm-spawn-dispatch-profile.test.sh"
+    },
+    {
+      "duration_ms": 201201,
+      "exit": 0,
+      "expected_gate_skip": "none",
+      "family": "backend-dispatch",
+      "gate_skip": false,
+      "gate_skip_reason": "",
+      "path": "tests/fm-project-capacity.test.sh"
+    }
+  ],
+  "selection": "scripts;jobs=1",
+  "started_at": "2026-12-01T13:42:05Z",
+  "summary": {
+    "duration_ms": 1401496,
+    "failed": 1,
+    "skipped_gate": 0,
+    "total": 2
+  }
+}

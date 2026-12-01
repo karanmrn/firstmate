@@ -1,0 +1,9 @@
+FM_TEST_BEGIN 2026-12-01T14:03:52Z tests/.fm-dispatch-focused.test.sh family=unclassified expected_gate_skip=none
+# all fm-spawn-dispatch-profile tests passed
+ok - codex receives --model and model_reasoning_effort profile flags
+ok - codex max follows the model catalog and warns when unavailable
+FM_TEST_END 2026-12-01T14:04:42Z tests/.fm-dispatch-focused.test.sh exit=0 duration_ms=49819 gate_skip=false
+FM_TEST_SUMMARY total=1 failed=0 skipped_gate=0 duration_ms=50044
+FM_TEST_SUMMARY_FAMILY family=unclassified count=1 duration_ms=49819 failed=0
+FM_TEST_SLOWEST rank=1 script=tests/.fm-dispatch-focused.test.sh duration_ms=49819
+fm-test-run: wrote timing artifact: ~/.no-mistakes/evidence/01M8RWG94KXQKGJKTW0X5T9QYN/catalog-focused.json

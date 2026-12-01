@@ -1,0 +1,9 @@
+Phone board: preventing badge flex shrink preserves short labels at 320px, 375px and 1280px without horizontal overflow. Before/after screenshots and browser measurements are retained.
+
+Hermes: the macOS executable named Python now matches the exact -m tui_gateway.entry module. The public harness detector accepts that synthetic process and rejects a Python -c lookalike. The fixture only asserts /proc argv when that kernel surface exists.
+
+Watcher fixture: the held-item surface helper now waits for the existing watcher lock before applying its unchanged decision deadline. The intermittent failure and the timing probe are retained. The probe measured a surface taking eleven seconds including startup.
+
+Runner cleanup: a read-only synthetic hook directory previously made an otherwise successful parallel run exit 1 and leave its temporary root. The cleanup restores permissions only inside the owned temporary directory before removal. A linked directory outside that root remains unchanged.
+
+The original merge commit and its two parents remain unchanged. These five tracked-file repairs remain uncommitted for the outer executor.

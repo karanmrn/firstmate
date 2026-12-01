@@ -1,0 +1,7 @@
+FM_TEST_BEGIN 2026-12-01T14:05:38Z tests/fm-watch-triage-pause.test.sh family=watcher-wake-lock expected_gate_skip=none
+ok - a stale window with no open captain call keeps alarming on every new hash
+FM_TEST_END 2026-12-01T14:07:16Z tests/fm-watch-triage-pause.test.sh exit=0 duration_ms=98101 gate_skip=false
+FM_TEST_SUMMARY total=1 failed=0 skipped_gate=0 duration_ms=98303
+FM_TEST_SUMMARY_FAMILY family=watcher-wake-lock count=1 duration_ms=98101 failed=0
+FM_TEST_SLOWEST rank=1 script=tests/fm-watch-triage-pause.test.sh duration_ms=98101
+fm-test-run: wrote timing artifact: ~/.no-mistakes/evidence/01M8RWG94KXQKGJKTW0X5T9QYN/test_stale_churn_without_a_captain_call_still_alarms.json

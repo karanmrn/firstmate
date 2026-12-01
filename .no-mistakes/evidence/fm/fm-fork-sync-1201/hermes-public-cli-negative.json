@@ -1,0 +1,5 @@
+{
+  "surface": "real fm-harness.sh CLI under a Python -c process with tui_gateway.entry only as a later argument",
+  "detected_harness": "codex",
+  "expected": "not hermes"
+}

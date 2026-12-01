@@ -1,0 +1,31 @@
+{
+  "families": [
+    {
+      "count": 1,
+      "duration_ms": 30777,
+      "failed": 1,
+      "name": "pure-contract-unit"
+    }
+  ],
+  "finished_at": "2026-12-01T13:48:45Z",
+  "run_id": "fm-test-run-1796132894729-60981",
+  "scripts": [
+    {
+      "duration_ms": 30777,
+      "exit": 1,
+      "expected_gate_skip": "none",
+      "family": "pure-contract-unit",
+      "gate_skip": false,
+      "gate_skip_reason": "",
+      "path": "tests/fm-hermes-harness.test.sh"
+    }
+  ],
+  "selection": "scripts;jobs=1",
+  "started_at": "2026-12-01T13:48:14Z",
+  "summary": {
+    "duration_ms": 30937,
+    "failed": 1,
+    "skipped_gate": 0,
+    "total": 1
+  }
+}

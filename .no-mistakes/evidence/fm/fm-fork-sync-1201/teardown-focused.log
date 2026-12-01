@@ -1,0 +1,14 @@
+FM_TEST_BEGIN 2026-12-01T14:23:31Z tests/.fm-teardown-focused.test.sh family=unclassified expected_gate_skip=none
+ok - config/reclaim-pool-slots opts a home into destroying a cleanly returned pool slot
+ok - an opted-in destroy that skips a dirty or unmerged slot only warns, never fails teardown
+ok - an unconfigured home never destroys a returned pool slot (opt-in required)
+ok - a live neighbor recording the same worktree blocks slot return, reset, and cleanup
+ok - a neighbor on a different branch blocks slot return even when its endpoint is dead
+ok - a dead record on this task's own branch does not block slot return
+ok - another task's unpushed branch does not block stale-record cleanup or get returned
+ok - a dead same-branch neighbor does not weaken the unlanded-work refusal
+FM_TEST_END 2026-12-01T14:24:59Z tests/.fm-teardown-focused.test.sh exit=0 duration_ms=88305 gate_skip=false
+FM_TEST_SUMMARY total=1 failed=0 skipped_gate=0 duration_ms=88465
+FM_TEST_SUMMARY_FAMILY family=unclassified count=1 duration_ms=88305 failed=0
+FM_TEST_SLOWEST rank=1 script=tests/.fm-teardown-focused.test.sh duration_ms=88305
+fm-test-run: wrote timing artifact: ~/.no-mistakes/evidence/01M8RWG94KXQKGJKTW0X5T9QYN/teardown-focused.json

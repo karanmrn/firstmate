@@ -1,0 +1,7 @@
+FM_TEST_BEGIN 2026-12-01T13:47:37Z tests/fm-hermes-harness.test.sh family=pure-contract-unit expected_gate_skip=none
+not ok - NUL argv identity lost when names/ps args are blind
+FM_TEST_END 2026-12-01T13:48:08Z tests/fm-hermes-harness.test.sh exit=1 duration_ms=30623 gate_skip=false
+FM_TEST_SUMMARY total=1 failed=1 skipped_gate=0 duration_ms=30772
+FM_TEST_SUMMARY_FAMILY family=pure-contract-unit count=1 duration_ms=30623 failed=1
+FM_TEST_SLOWEST rank=1 script=tests/fm-hermes-harness.test.sh duration_ms=30623
+fm-test-run: wrote timing artifact: ~/.no-mistakes/evidence/01M8RWG94KXQKGJKTW0X5T9QYN/hermes-recheck.json
