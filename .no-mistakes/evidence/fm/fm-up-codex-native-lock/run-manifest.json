@@ -1,0 +1,54 @@
+{
+  "base": "8bfcc8832d002f6d864d0ecd1454b2ee41f96808",
+  "target": "d03abb3a10262120a8e468e525f6b6f5b59f7d1e",
+  "product": "codex-cli 0.172.0",
+  "platform": "macOS 27.2.1 arm64",
+  "live_scope": "Real installed Codex app-server, native SessionStart hooks, command/exec, and embedded CLI. Disposable local homes and synthetic inputs. No production accounts or model calls.",
+  "scenarios": [
+    {
+      "name": "Native owner and competing threads",
+      "evidence": "native-command-transcript.log",
+      "result": "pass"
+    },
+    {
+      "name": "Unreadable spaced cwd and executable arguments",
+      "evidence": "fallback-ownership-live.log",
+      "result": "pass"
+    },
+    {
+      "name": "Ordinary CLI prompt classification",
+      "evidence": "ordinary-cli-live.log, ordinary-cli-product-output.json",
+      "result": "pass"
+    },
+    {
+      "name": "Foreign Stop and checkpoint isolation",
+      "evidence": "native-command-transcript.log",
+      "result": "pass"
+    },
+    {
+      "name": "Legacy and symlink locks, verified dead-owner recovery",
+      "evidence": "native-command-transcript.log",
+      "result": "pass"
+    }
+  ],
+  "baseline_replay": "base-target-reproduction.log reproduced PID-only takeover on base and refusal on target",
+  "setup_corrections": "The sandbox CLI route denied disposable .lock writes. A loopback Responses provider then drove embedded CLI. The initial driver returned its final response before command completion. The corrected driver awaited persisted product status before ending. These were driver/setup failures, not product failures.",
+  "checks": {
+    "tests/fm-codex-session-lock.test.sh": 0,
+    "tests/fm-codex-session-identity-live-e2e.test.sh": 0,
+    "tests/fm-watch-checkpoint.test.sh": 0,
+    "live-driver.py --live": 0,
+    "fallback-live.py": "Spaced-path cases passed. Later sandbox setup failed and was superseded by ordinary-cli-live.py.",
+    "ordinary-cli-live.py (corrected driver)": 0,
+    "baseline-replay.py": 0
+  },
+  "recorded_servers_confirmed_stopped": [
+    81218,
+    86049,
+    86352,
+    89190,
+    90305,
+    95023
+  ],
+  "cleanup": "All test-owned child commands finished. Recorded live servers stopped. Disposable worktree labs removed. No source changes."
+}

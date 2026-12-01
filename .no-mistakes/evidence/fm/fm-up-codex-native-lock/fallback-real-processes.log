@@ -1,0 +1,63 @@
+LAUNCH server-0 ['codex', '-C', '{run-worktree}/.test-native-lock/fallback/dir-0/My Home', 'app-server', '--stdio'] PID 81218
+INITIALIZE {'userAgent': 'fm-live-boundaries/0.172.0 (Mac OS 27.2.1; arm64) unknown (fm-live-boundaries; 1)', 'codexHome': '{run-worktree}/.test-native-lock/fallback/server-0/codex', 'platformFamily': 'unix', 'platformOs': 'macos'}
+REAL COMM ~/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/bin/codex
+COMMAND prove argv reader absent {"exitCode": 1, "stdout": "", "stderr": ""}
+COMMAND readable native owner acquires {"exitCode": 0, "stdout": "lock acquired: harness pid 81218\n", "stderr": ""}
+READABLE IDENTITY codex-native:00000000-0000-4000-8000-000000000001
+COMMAND unreadable fresh home refuses identity None {"exitCode": 1, "stdout": "", "stderr": "error: native Codex server is shared by many threads and this thread proves no trusted session identity (CODEX_SESSION_ID, CODEX_THREAD_ID, or hook session_id; see bin/fm-session-lock-lib.sh); operate read-only until resolved\n"}
+COMMAND unreadable fresh home refuses identity 00000000-0000-4000-8000-000000000001 {"exitCode": 1, "stdout": "", "stderr": "error: native Codex server is shared by many threads and this thread proves no trusted session identity (CODEX_SESSION_ID, CODEX_THREAD_ID, or hook session_id; see bin/fm-session-lock-lib.sh); operate read-only until resolved\n"}
+COMMAND unreadable fresh home refuses identity 00000000-0000-4000-8000-000000000002 {"exitCode": 1, "stdout": "", "stderr": "error: native Codex server is shared by many threads and this thread proves no trusted session identity (CODEX_SESSION_ID, CODEX_THREAD_ID, or hook session_id; see bin/fm-session-lock-lib.sh); operate read-only until resolved\n"}
+COMMAND legacy shared-PID ownership refused {"exitCode": 1, "stdout": "", "stderr": ""}
+COMMAND legacy shared-PID takeover refused {"exitCode": 1, "stdout": "", "stderr": "error: native Codex server is shared by many threads and this thread proves no trusted session identity (CODEX_SESSION_ID, CODEX_THREAD_ID, or hook session_id; see bin/fm-session-lock-lib.sh); operate read-only until resolved\n"}
+COMMAND checkpoint refused before starting watcher {"exitCode": 1, "stdout": "", "stderr": "error: native Codex session does not own the home lock; operate read-only until resolved\n"}
+PERSISTED LEGACY UNCHANGED 81218 NO IDENTITY SIDECAR
+SERVER EXIT 81218 0
+LAUNCH server-1 ['codex', '-C', '{run-worktree}/.test-native-lock/fallback/dir-1/My -m', 'app-server', '--stdio'] PID 86049
+INITIALIZE {'userAgent': 'fm-live-boundaries/0.172.0 (Mac OS 27.2.1; arm64) unknown (fm-live-boundaries; 1)', 'codexHome': '{run-worktree}/.test-native-lock/fallback/server-1/codex', 'platformFamily': 'unix', 'platformOs': 'macos'}
+REAL COMM ~/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/bin/codex
+COMMAND prove argv reader absent {"exitCode": 1, "stdout": "", "stderr": ""}
+COMMAND readable native owner acquires {"exitCode": 0, "stdout": "lock acquired: harness pid 86049\n", "stderr": ""}
+READABLE IDENTITY codex-native:00000000-0000-4000-8000-000000000001
+COMMAND unreadable fresh home refuses identity None {"exitCode": 1, "stdout": "", "stderr": "error: native Codex server is shared by many threads and this thread proves no trusted session identity (CODEX_SESSION_ID, CODEX_THREAD_ID, or hook session_id; see bin/fm-session-lock-lib.sh); operate read-only until resolved\n"}
+COMMAND unreadable fresh home refuses identity 00000000-0000-4000-8000-000000000001 {"exitCode": 1, "stdout": "", "stderr": "error: native Codex server is shared by many threads and this thread proves no trusted session identity (CODEX_SESSION_ID, CODEX_THREAD_ID, or hook session_id; see bin/fm-session-lock-lib.sh); operate read-only until resolved\n"}
+COMMAND unreadable fresh home refuses identity 00000000-0000-4000-8000-000000000002 {"exitCode": 1, "stdout": "", "stderr": "error: native Codex server is shared by many threads and this thread proves no trusted session identity (CODEX_SESSION_ID, CODEX_THREAD_ID, or hook session_id; see bin/fm-session-lock-lib.sh); operate read-only until resolved\n"}
+COMMAND legacy shared-PID ownership refused {"exitCode": 1, "stdout": "", "stderr": ""}
+COMMAND legacy shared-PID takeover refused {"exitCode": 1, "stdout": "", "stderr": "error: native Codex server is shared by many threads and this thread proves no trusted session identity (CODEX_SESSION_ID, CODEX_THREAD_ID, or hook session_id; see bin/fm-session-lock-lib.sh); operate read-only until resolved\n"}
+COMMAND checkpoint refused before starting watcher {"exitCode": 1, "stdout": "", "stderr": "error: native Codex session does not own the home lock; operate read-only until resolved\n"}
+PERSISTED LEGACY UNCHANGED 86049 NO IDENTITY SIDECAR
+SERVER EXIT 86049 0
+LAUNCH server-2 ['codex', '--cd', '{run-worktree}/.test-native-lock/fallback/dir-2/My --model', 'app-server', '--stdio'] PID 90305
+INITIALIZE {'userAgent': 'fm-live-boundaries/0.172.0 (Mac OS 27.2.1; arm64) unknown (fm-live-boundaries; 1)', 'codexHome': '{run-worktree}/.test-native-lock/fallback/server-2/codex', 'platformFamily': 'unix', 'platformOs': 'macos'}
+REAL COMM ~/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/bin/codex
+COMMAND prove argv reader absent {"exitCode": 1, "stdout": "", "stderr": ""}
+COMMAND readable native owner acquires {"exitCode": 0, "stdout": "lock acquired: harness pid 90305\n", "stderr": ""}
+READABLE IDENTITY codex-native:00000000-0000-4000-8000-000000000001
+COMMAND unreadable fresh home refuses identity None {"exitCode": 1, "stdout": "", "stderr": "error: native Codex server is shared by many threads and this thread proves no trusted session identity (CODEX_SESSION_ID, CODEX_THREAD_ID, or hook session_id; see bin/fm-session-lock-lib.sh); operate read-only until resolved\n"}
+COMMAND unreadable fresh home refuses identity 00000000-0000-4000-8000-000000000001 {"exitCode": 1, "stdout": "", "stderr": "error: native Codex server is shared by many threads and this thread proves no trusted session identity (CODEX_SESSION_ID, CODEX_THREAD_ID, or hook session_id; see bin/fm-session-lock-lib.sh); operate read-only until resolved\n"}
+COMMAND unreadable fresh home refuses identity 00000000-0000-4000-8000-000000000002 {"exitCode": 1, "stdout": "", "stderr": "error: native Codex server is shared by many threads and this thread proves no trusted session identity (CODEX_SESSION_ID, CODEX_THREAD_ID, or hook session_id; see bin/fm-session-lock-lib.sh); operate read-only until resolved\n"}
+COMMAND legacy shared-PID ownership refused {"exitCode": 1, "stdout": "", "stderr": ""}
+COMMAND legacy shared-PID takeover refused {"exitCode": 1, "stdout": "", "stderr": "error: native Codex server is shared by many threads and this thread proves no trusted session identity (CODEX_SESSION_ID, CODEX_THREAD_ID, or hook session_id; see bin/fm-session-lock-lib.sh); operate read-only until resolved\n"}
+COMMAND checkpoint refused before starting watcher {"exitCode": 1, "stdout": "", "stderr": "error: native Codex session does not own the home lock; operate read-only until resolved\n"}
+PERSISTED LEGACY UNCHANGED 90305 NO IDENTITY SIDECAR
+SERVER EXIT 90305 0
+LAUNCH server-3 ['{run-worktree}/.test-native-lock/fallback/My Tools/codex', '-C', '{run-worktree}/.test-native-lock/fallback/dir-3/My Home', 'app-server', '--stdio'] PID 95023
+INITIALIZE {'userAgent': 'fm-live-boundaries/0.172.0 (Mac OS 27.2.1; arm64) unknown (fm-live-boundaries; 1)', 'codexHome': '{run-worktree}/.test-native-lock/fallback/server-3/codex', 'platformFamily': 'unix', 'platformOs': 'macos'}
+REAL COMM {run-worktree}/.test-native-lock/fallback/My Tools/codex
+COMMAND prove argv reader absent {"exitCode": 1, "stdout": "", "stderr": ""}
+COMMAND readable native owner acquires {"exitCode": 0, "stdout": "lock acquired: harness pid 95023\n", "stderr": ""}
+READABLE IDENTITY codex-native:00000000-0000-4000-8000-000000000001
+COMMAND unreadable fresh home refuses identity None {"exitCode": 1, "stdout": "", "stderr": "error: native Codex server is shared by many threads and this thread proves no trusted session identity (CODEX_SESSION_ID, CODEX_THREAD_ID, or hook session_id; see bin/fm-session-lock-lib.sh); operate read-only until resolved\n"}
+COMMAND unreadable fresh home refuses identity 00000000-0000-4000-8000-000000000001 {"exitCode": 1, "stdout": "", "stderr": "error: native Codex server is shared by many threads and this thread proves no trusted session identity (CODEX_SESSION_ID, CODEX_THREAD_ID, or hook session_id; see bin/fm-session-lock-lib.sh); operate read-only until resolved\n"}
+COMMAND unreadable fresh home refuses identity 00000000-0000-4000-8000-000000000002 {"exitCode": 1, "stdout": "", "stderr": "error: native Codex server is shared by many threads and this thread proves no trusted session identity (CODEX_SESSION_ID, CODEX_THREAD_ID, or hook session_id; see bin/fm-session-lock-lib.sh); operate read-only until resolved\n"}
+COMMAND legacy shared-PID ownership refused {"exitCode": 1, "stdout": "", "stderr": ""}
+COMMAND legacy shared-PID takeover refused {"exitCode": 1, "stdout": "", "stderr": "error: native Codex server is shared by many threads and this thread proves no trusted session identity (CODEX_SESSION_ID, CODEX_THREAD_ID, or hook session_id; see bin/fm-session-lock-lib.sh); operate read-only until resolved\n"}
+COMMAND checkpoint refused before starting watcher {"exitCode": 1, "stdout": "", "stderr": "error: native Codex session does not own the home lock; operate read-only until resolved\n"}
+PERSISTED LEGACY UNCHANGED 95023 NO IDENTITY SIDECAR
+SERVER EXIT 95023 0
+PASS: real spaced cwd, option-shaped cwd, and spaced executable fallback refuse PID ownership
+ORDINARY CLI {'python_hidden': False, 'standalone_server_token': True, 'iteration': 0, 'exit': 1, 'stdout': '', 'stderr': 'WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "{run-worktree}/.test-native-lock/fallback" (codex_home: AbsolutePathBuf("{run-worktree}/.test-native-lock/fallback/ordinary/codex"))\nerror: cannot write session lock; operate read-only until resolved\n'}
+Traceback (most recent call last):
+  File "{run-worktree}/.test-native-lock/fallback-live.py", line 82, in <module>
+    assert result.returncode==expected,result
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CompletedProcess(args=['codex', 'sandbox', '/bin/bash', '{run-worktree}/.test-native-lock/fallback/ordinary/drive.sh', 'readable', 'Inspect', 'codex', 'app-server', 'ownership'], returncode=1, stdout='', stderr='WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "{run-worktree}/.test-native-lock/fallback" (codex_home: AbsolutePathBuf("{run-worktree}/.test-native-lock/fallback/ordinary/codex"))\nerror: cannot write session lock; operate read-only until resolved\n')

@@ -1,0 +1,20 @@
+[
+  {
+    "python_hidden": false,
+    "prompt_contains_app_server": true,
+    "product_exit": "0",
+    "output": "lock acquired: harness pid 87846\n"
+  },
+  {
+    "python_hidden": true,
+    "prompt_contains_app_server": true,
+    "product_exit": "1",
+    "output": "error: native Codex server is shared by many threads and this thread proves no trusted session identity (CODEX_SESSION_ID, CODEX_THREAD_ID, or hook session_id; see bin/fm-session-lock-lib.sh); operate read-only until resolved\n"
+  },
+  {
+    "python_hidden": true,
+    "prompt_contains_app_server": false,
+    "product_exit": "0",
+    "output": "lock acquired: harness pid 96553\n"
+  }
+]

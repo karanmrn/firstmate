@@ -1,0 +1,9 @@
+LAUNCH before-after ['codex', '-C', '{run-worktree}/.test-native-lock/baseline/My -m', 'app-server', '--stdio'] PID 89190
+INITIALIZE {'userAgent': 'fm-live-boundaries/0.172.0 (Mac OS 27.2.1; arm64) unknown (fm-live-boundaries; 1)', 'codexHome': '{run-worktree}/.test-native-lock/baseline/before-after/codex', 'platformFamily': 'unix', 'platformOs': 'macos'}
+COMMAND BASE: spaced directory with argv reader hidden grants PID-only lock {"exitCode": 0, "stdout": "lock acquired: harness pid 89190\n", "stderr": ""}
+BASE LOCK 89190
+COMMAND BASE: another thread under same server inherits PID-only lock {"exitCode": 0, "stdout": "lock acquired: harness pid 89190\n", "stderr": ""}
+COMMAND TARGET: other thread cannot inherit same legacy PID lock {"exitCode": 1, "stdout": "", "stderr": "error: native Codex server is shared by many threads and this thread proves no trusted session identity (CODEX_SESSION_ID, CODEX_THREAD_ID, or hook session_id; see bin/fm-session-lock-lib.sh); operate read-only until resolved\n"}
+COMMAND TARGET: same unreadable spaced launch cannot publish a fresh PID-only lock {"exitCode": 1, "stdout": "", "stderr": "error: native Codex server is shared by many threads and this thread proves no trusted session identity (CODEX_SESSION_ID, CODEX_THREAD_ID, or hook session_id; see bin/fm-session-lock-lib.sh); operate read-only until resolved\n"}
+CONFIRMED: reported unsafe behavior reproduces at base and is refused at target
+SERVER EXIT 89190 0
