@@ -1,0 +1,127 @@
+$ bin/fm-lab-home.sh create {run-worktree}/.l
+{run-worktree}/.l
+
+exit=0
+
+$ git init -q {run-worktree}/.l/project
+
+exit=0
+
+$ git -C {run-worktree}/.l/project -c user.name=Lab -c user.email=lab@example.invalid -c core.hooksPath=/dev/null commit --allow-empty -qm fixture
+
+exit=0
+
+$ git -C {run-worktree}/.l/project worktree add -qb fixture {run-worktree}/.l/worker
+
+exit=0
+
+$ tmux -S {run-worktree}/.l/fm-lab new-session -d -s lab -n fm-ext -x 120 -y 40 -c {run-worktree}/.l/worker bash --noprofile --norc
+
+exit=0
+
+$ bin/fm-tasks-axi.sh add ext External dependency --kind ship
+ok: added ext (ship) -> Queued
+task:
+  id: ext
+  title: External dependency
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-01
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start ext` to move it to in flight
+  - Run `tasks-axi block ext --by <other>` to record a dependency
+
+exit=0
+
+$ bin/fm-tasks-axi.sh start ext
+ok: start ext -> In flight
+help[1]:
+  - Run `tasks-axi done ext --pr <url>` when it ships
+
+exit=0
+
+$ bin/fm-tasks-axi.sh hold ext --reason waiting for supplier --kind external
+ok: hold ext -> held (external)
+task:
+  id: ext
+  title: External dependency
+  state: in_flight
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: waiting for supplier
+  hold_kind: external
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-01
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi unhold ext` to resume dispatch
+  - Run `tasks-axi ready --include-held` to review paused work
+
+exit=0
+
+$ bin/fm-brief.sh ext fixture --mode local-only
+scaffolded: {run-worktree}/.l/data/ext/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+
+exit=0
+
+$ bin/fm-control.sh ext relaunch --note Resume after dependency review
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.l
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.l
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+notice: ext ships mode=local-only while the standing posture for project is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+error: this home's backlog item ext is held (kind: external, reason: waiting for supplier); when the hold is resolved, run bin/fm-tasks-axi.sh unhold ext; refusing before creating its endpoint or local copy
+error: the replacement agent for ext could not be launched on claude
+error: ext's agent was stopped but the replacement did not launch; no agent is running, and its work plus the recorded progress note are preserved at {run-worktree}/.l/worker
+
+exit=1
+
+$ bin/fm-tasks-axi.sh show ext
+task:
+  id: ext
+  title: External dependency
+  state: in_flight
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: waiting for supplier
+  hold_kind: external
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-01
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+
+exit=0
+
+$ tmux -S {run-worktree}/.l/fm-lab kill-server
+
+exit=0

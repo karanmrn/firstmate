@@ -1,0 +1,163 @@
+$ bin/fm-tasks-axi.sh add dependency Disposable dependency --kind ship
+ok: added dependency (ship) -> Queued
+task:
+  id: dependency
+  title: Disposable dependency
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-01
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start dependency` to move it to in flight
+  - Run `tasks-axi block dependency --by <other>` to record a dependency
+
+exit=0
+
+$ bin/fm-brief.sh dependency fixture --mode local-only
+scaffolded: {run-worktree}/.l/data/dependency/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+
+exit=0
+
+$ bin/fm-tasks-axi.sh add blocked Disposable blocked --kind ship
+ok: added blocked (ship) -> Queued
+task:
+  id: blocked
+  title: Disposable blocked
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-01
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start blocked` to move it to in flight
+  - Run `tasks-axi block blocked --by <other>` to record a dependency
+
+exit=0
+
+$ bin/fm-brief.sh blocked fixture --mode local-only
+scaffolded: {run-worktree}/.l/data/blocked/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+
+exit=0
+
+$ bin/fm-tasks-axi.sh block blocked --by dependency
+ok: block blocked -> blocked-by dependency
+help[2]:
+  - Run `tasks-axi unblock blocked --by <other>` to clear it
+  - Run `tasks-axi ready` to see what is still dispatchable
+
+exit=0
+
+$ bin/fm-tasks-axi.sh add finished Disposable finished --kind ship
+ok: added finished (ship) -> Queued
+task:
+  id: finished
+  title: Disposable finished
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-01
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start finished` to move it to in flight
+  - Run `tasks-axi block finished --by <other>` to record a dependency
+
+exit=0
+
+$ bin/fm-brief.sh finished fixture --mode local-only
+scaffolded: {run-worktree}/.l/data/finished/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+
+exit=0
+
+$ bin/fm-tasks-axi.sh done finished
+ok: done finished -> Done
+help[1]:
+  - Run `tasks-axi ready` to dispatch work unblocked by this
+
+exit=0
+
+$ tmux -S {run-worktree}/.l/fm-lab list-windows -t lab -F #{window_id}:#{window_name}:#{pane_id}
+@0:anchor:%0
+@1:fm-ext:%1
+@2:fm-cap:%2
+
+exit=0
+
+$ bin/fm-spawn.sh blocked {run-worktree}/.l/project --mode local-only --yolo off --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.l
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+notice: blocked ships mode=local-only while the standing posture for project is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+error: this home's backlog item blocked is not dispatchable in state queued no yes; refusing before creating its endpoint or local copy
+
+exit=1
+
+VERIFIED: Unheld blocked row retains its correct state refusal
+
+VERIFIED: Unheld blocked row receives no false hold diagnosis or release advice
+
+$ tmux -S {run-worktree}/.l/fm-lab list-windows -t lab -F #{window_id}:#{window_name}:#{pane_id}
+@0:anchor:%0
+@1:fm-ext:%1
+@2:fm-cap:%2
+
+exit=0
+
+VERIFIED: Boundary refusal preserves data and creates no endpoint record
+
+$ tmux -S {run-worktree}/.l/fm-lab list-windows -t lab -F #{window_id}:#{window_name}:#{pane_id}
+@0:anchor:%0
+@1:fm-ext:%1
+@2:fm-cap:%2
+
+exit=0
+
+$ bin/fm-spawn.sh finished {run-worktree}/.l/project --mode local-only --yolo off --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.l
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+notice: finished ships mode=local-only while the standing posture for project is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+error: this home's backlog item finished is not dispatchable in state done no no; refusing before creating its endpoint or local copy
+
+exit=1
+
+VERIFIED: Unheld finished row retains its correct state refusal
+
+VERIFIED: Unheld finished row receives no false hold diagnosis or release advice
+
+$ tmux -S {run-worktree}/.l/fm-lab list-windows -t lab -F #{window_id}:#{window_name}:#{pane_id}
+@0:anchor:%0
+@1:fm-ext:%1
+@2:fm-cap:%2
+
+exit=0
+
+VERIFIED: Boundary refusal preserves data and creates no endpoint record

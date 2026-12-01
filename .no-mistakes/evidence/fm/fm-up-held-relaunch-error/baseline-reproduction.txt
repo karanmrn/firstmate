@@ -1,0 +1,22 @@
+$ {run-worktree}/.l/base/bin/fm-control.sh ext relaunch --note Resume after dependency review
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.l
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.l
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+notice: ext ships mode=local-only while the standing posture for project is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+error: this home's backlog item ext is not dispatchable in state in_flight yes no; refusing before creating its endpoint or local copy
+error: the replacement agent for ext could not be launched on claude
+error: ext's agent was stopped but the replacement did not launch; no agent is running, and its work plus the recorded progress note are preserved at {run-worktree}/.l/worker
+
+exit=1
+
+VERIFIED: Base CLI reproduces the opaque held-relaunch refusal
+
+VERIFIED: Base CLI omits the stored hold reason
+
+VERIFIED: Baseline refusal preserves backlog, durable task record, and user work

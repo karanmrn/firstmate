@@ -1,0 +1,244 @@
+$ bin/fm-tasks-axi.sh add fresh-ext Disposable fresh-ext --kind ship
+ok: added fresh-ext (ship) -> Queued
+task:
+  id: fresh-ext
+  title: Disposable fresh-ext
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-01
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start fresh-ext` to move it to in flight
+  - Run `tasks-axi block fresh-ext --by <other>` to record a dependency
+
+exit=0
+
+$ bin/fm-brief.sh fresh-ext fixture --mode local-only
+scaffolded: {run-worktree}/.l/data/fresh-ext/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+
+exit=0
+
+$ bin/fm-tasks-axi.sh hold fresh-ext --reason supplier not ready --kind external
+ok: hold fresh-ext -> held (external)
+task:
+  id: fresh-ext
+  title: Disposable fresh-ext
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: supplier not ready
+  hold_kind: external
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-01
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi unhold fresh-ext` to resume dispatch
+  - Run `tasks-axi ready --include-held` to review paused work
+
+exit=0
+
+$ tmux -S {run-worktree}/.l/fm-lab list-windows -t lab -F #{window_id}:#{window_name}:#{pane_id}
+@0:anchor:%0
+@1:fm-ext:%1
+@2:fm-cap:%2
+
+exit=0
+
+$ git -C {run-worktree}/.l/project worktree list --porcelain
+worktree {run-worktree}/.l/project
+HEAD 6940b23d9617cde52942445359c8ee778b23c748
+branch refs/heads/main
+
+worktree {run-worktree}/.l/worker
+HEAD 6940b23d9617cde52942445359c8ee778b23c748
+branch refs/heads/fixture
+
+
+exit=0
+
+$ bin/fm-spawn.sh fresh-ext {run-worktree}/.l/project --mode local-only --yolo off --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.l
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+notice: fresh-ext ships mode=local-only while the standing posture for project is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+error: this home's backlog item fresh-ext is held (kind: external, reason: supplier not ready); when the hold is resolved, run bin/fm-tasks-axi.sh unhold fresh-ext; refusing before creating its endpoint or local copy
+
+exit=1
+
+VERIFIED: Fresh external-held dispatch refuses with hold details
+
+VERIFIED: Fresh refusal supplies the kind-specific recovery command
+
+$ tmux -S {run-worktree}/.l/fm-lab list-windows -t lab -F #{window_id}:#{window_name}:#{pane_id}
+@0:anchor:%0
+@1:fm-ext:%1
+@2:fm-cap:%2
+
+exit=0
+
+VERIFIED: Fresh refusal preserves backlog and existing endpoints
+
+$ git -C {run-worktree}/.l/project worktree list --porcelain
+worktree {run-worktree}/.l/project
+HEAD 6940b23d9617cde52942445359c8ee778b23c748
+branch refs/heads/main
+
+worktree {run-worktree}/.l/worker
+HEAD 6940b23d9617cde52942445359c8ee778b23c748
+branch refs/heads/fixture
+
+
+exit=0
+
+VERIFIED: Fresh refusal creates no task record or local worktree
+
+$ bin/fm-tasks-axi.sh show fresh-ext
+task:
+  id: fresh-ext
+  title: Disposable fresh-ext
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: supplier not ready
+  hold_kind: external
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-01
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+
+exit=0
+
+$ bin/fm-tasks-axi.sh add fresh-cap Disposable fresh-cap --kind ship
+ok: added fresh-cap (ship) -> Queued
+task:
+  id: fresh-cap
+  title: Disposable fresh-cap
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-01
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start fresh-cap` to move it to in flight
+  - Run `tasks-axi block fresh-cap --by <other>` to record a dependency
+
+exit=0
+
+$ bin/fm-brief.sh fresh-cap fixture --mode local-only
+scaffolded: {run-worktree}/.l/data/fresh-cap/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+
+exit=0
+
+$ bin/fm-captain-hold.sh hold fresh-cap --reason Choose a supplier (A or B).
+fresh-cap
+
+exit=0
+
+$ tmux -S {run-worktree}/.l/fm-lab list-windows -t lab -F #{window_id}:#{window_name}:#{pane_id}
+@0:anchor:%0
+@1:fm-ext:%1
+@2:fm-cap:%2
+
+exit=0
+
+$ git -C {run-worktree}/.l/project worktree list --porcelain
+worktree {run-worktree}/.l/project
+HEAD 6940b23d9617cde52942445359c8ee778b23c748
+branch refs/heads/main
+
+worktree {run-worktree}/.l/worker
+HEAD 6940b23d9617cde52942445359c8ee778b23c748
+branch refs/heads/fixture
+
+
+exit=0
+
+$ bin/fm-spawn.sh fresh-cap {run-worktree}/.l/project --mode local-only --yolo off --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.l
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+notice: fresh-cap ships mode=local-only while the standing posture for project is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+error: this home's backlog item fresh-cap is held (kind: captain, reason: "Choose a supplier (A or B)."); after the captain decides, run bin/fm-captain-hold.sh answer fresh-cap --decision-file <path> --release; refusing before creating its endpoint or local copy
+
+exit=1
+
+VERIFIED: Fresh captain-held dispatch refuses with hold details
+
+VERIFIED: Fresh refusal supplies the kind-specific recovery command
+
+$ tmux -S {run-worktree}/.l/fm-lab list-windows -t lab -F #{window_id}:#{window_name}:#{pane_id}
+@0:anchor:%0
+@1:fm-ext:%1
+@2:fm-cap:%2
+
+exit=0
+
+VERIFIED: Fresh refusal preserves backlog and existing endpoints
+
+$ git -C {run-worktree}/.l/project worktree list --porcelain
+worktree {run-worktree}/.l/project
+HEAD 6940b23d9617cde52942445359c8ee778b23c748
+branch refs/heads/main
+
+worktree {run-worktree}/.l/worker
+HEAD 6940b23d9617cde52942445359c8ee778b23c748
+branch refs/heads/fixture
+
+
+exit=0
+
+VERIFIED: Fresh refusal creates no task record or local worktree
+
+$ bin/fm-tasks-axi.sh show fresh-cap
+task:
+  id: fresh-cap
+  title: Disposable fresh-cap
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: "Choose a supplier (A or B)."
+  hold_kind: captain
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-01
+  closed: "-"
+  deps: none
+  links: none
+  body: "Captain hold set: 2026-12-01T16:41:56Z"
+
+exit=0
