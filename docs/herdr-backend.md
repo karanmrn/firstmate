@@ -815,8 +815,11 @@ No Herdr-specific copy of that protocol exists.
 
 ### Externally managed servers
 
-By default Firstmate starts a session's Herdr server itself, headless and as the leader of its own session as Herdr's saved SSH machines require, whenever an operation finds it not running.
-That is wrong when a service manager, such as a systemd user unit, owns the server.
+By default Firstmate starts a session's Herdr server headless whenever an operation finds it not running.
+The server leads its own session when `setsid` or Perl is available.
+Without either tool, the server still runs, but Herdr cannot save it as an SSH machine.
+The [session-leader helper](../bin/backends/herdr.sh) owns the launch mechanics.
+Firstmate must not start the server when a service manager, such as a systemd user unit, owns it.
 During a unit restart or a `server live-handoff`, `status` can briefly report not running, and a server Firstmate started would race the owner and split panes across two servers.
 
 The owner opts out by writing marker files into the session directory, the directory holding the socket that `herdr --session <name> status --json` reports as `.server.socket`:
