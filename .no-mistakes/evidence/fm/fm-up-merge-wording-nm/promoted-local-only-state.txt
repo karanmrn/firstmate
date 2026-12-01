@@ -1,0 +1,5 @@
+harness=codex
+kind=ship
+mode=local-only
+yolo=on
+branch=fix/promoted-local-only

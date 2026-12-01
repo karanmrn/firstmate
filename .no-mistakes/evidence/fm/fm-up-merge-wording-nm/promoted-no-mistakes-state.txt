@@ -1,0 +1,5 @@
+harness=codex
+kind=ship
+mode=no-mistakes
+yolo=on
+branch=fix/promoted-no-mistakes

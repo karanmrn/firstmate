@@ -1,0 +1,86 @@
+$ bin/fm-lab-home.sh create {run-worktree}/.live-merge-wording-n4o91pyc/home
+{run-worktree}/.live-merge-wording-n4o91pyc/home
+[exit 0]
+
+$ bin/fm-brief.sh fresh-no-mistakes synthetic-project --mode no-mistakes --branch-prefix fix/
+scaffolded: {run-worktree}/.live-merge-wording-n4o91pyc/home/data/fresh-no-mistakes/brief.md (ship, mode=no-mistakes; replace {TASK} and {FIRSTMATE_SPEC})
+[exit 0]
+
+Generated safety rule: 1. Never push to the default branch. Never merge a PR yourself. If instructed to merge, report done with the PR URL and note the merge request for firstmate.
+
+$ bin/fm-brief.sh fresh-no-mistakes-base synthetic-project --mode no-mistakes --branch-prefix fix/ --base-branch release/next
+scaffolded: {run-worktree}/.live-merge-wording-n4o91pyc/home/data/fresh-no-mistakes-base/brief.md (ship, mode=no-mistakes; replace {TASK} and {FIRSTMATE_SPEC})
+[exit 0]
+
+Generated safety rule: 1. Never push to the base branch `release/next` or the default branch. Never merge a PR yourself. If instructed to merge, report done with the PR URL and note the merge request for firstmate.
+
+$ bin/fm-brief.sh fresh-direct-PR synthetic-project --mode direct-PR --branch-prefix fix/
+scaffolded: {run-worktree}/.live-merge-wording-n4o91pyc/home/data/fresh-direct-PR/brief.md (ship, mode=direct-PR; replace {TASK} and {FIRSTMATE_SPEC})
+[exit 0]
+
+Generated safety rule: 1. Never push to the default branch (push only your `fix/fresh-direct-PR` branch). Never merge a PR yourself. If instructed to merge, report done with the PR URL and note the merge request for firstmate.
+
+$ bin/fm-brief.sh fresh-direct-PR-base synthetic-project --mode direct-PR --branch-prefix fix/ --base-branch release/next
+scaffolded: {run-worktree}/.live-merge-wording-n4o91pyc/home/data/fresh-direct-PR-base/brief.md (ship, mode=direct-PR; replace {TASK} and {FIRSTMATE_SPEC})
+[exit 0]
+
+Generated safety rule: 1. Never push to the base branch `release/next` or the default branch (push only your `fix/fresh-direct-PR-base` branch). Never merge a PR yourself. If instructed to merge, report done with the PR URL and note the merge request for firstmate.
+
+$ bin/fm-brief.sh promoted-no-mistakes synthetic-project --scout
+scaffolded: {run-worktree}/.live-merge-wording-n4o91pyc/home/data/promoted-no-mistakes/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
+[exit 0]
+
+$ bin/fm-promote.sh promoted-no-mistakes --mode no-mistakes --yolo on --branch-prefix fix/
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+promoted promoted-no-mistakes to ship mode=no-mistakes yolo=on (teardown protection restored)
+wrote ship instructions for mode=no-mistakes: {run-worktree}/.live-merge-wording-n4o91pyc/home/data/promoted-no-mistakes/ship-instructions.md
+next: FM_HOME={run-worktree}/.live-merge-wording-n4o91pyc/home bin/fm-send.sh fm-promoted-no-mistakes "$(cat {run-worktree}/.live-merge-wording-n4o91pyc/home/data/promoted-no-mistakes/ship-instructions.md)"
+[exit 0]
+
+Generated safety rule: 1. Never push to the default branch. Never merge a PR yourself. If instructed to merge, report done with the PR URL and note the merge request for firstmate.
+
+Generated safety rule: 1. Never push to the default branch. Never merge a PR yourself. If instructed to merge, report done with the PR URL and note the merge request for firstmate.
+
+$ bin/fm-brief.sh promoted-direct-PR synthetic-project --scout
+scaffolded: {run-worktree}/.live-merge-wording-n4o91pyc/home/data/promoted-direct-PR/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
+[exit 0]
+
+$ bin/fm-promote.sh promoted-direct-PR --mode direct-PR --yolo on --branch-prefix fix/
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+promoted promoted-direct-PR to ship mode=direct-PR yolo=on (teardown protection restored)
+wrote ship instructions for mode=direct-PR: {run-worktree}/.live-merge-wording-n4o91pyc/home/data/promoted-direct-PR/ship-instructions.md
+next: FM_HOME={run-worktree}/.live-merge-wording-n4o91pyc/home bin/fm-send.sh fm-promoted-direct-PR "$(cat {run-worktree}/.live-merge-wording-n4o91pyc/home/data/promoted-direct-PR/ship-instructions.md)"
+[exit 0]
+
+Generated safety rule: 1. Never push to the default branch (push only your `fix/promoted-direct-PR` branch). Never merge a PR yourself. If instructed to merge, report done with the PR URL and note the merge request for firstmate.
+
+Generated safety rule: 1. Never push to the default branch (push only your `fix/promoted-direct-PR` branch). Never merge a PR yourself. If instructed to merge, report done with the PR URL and note the merge request for firstmate.
+
+$ bin/fm-brief.sh promoted-local-only synthetic-project --scout
+scaffolded: {run-worktree}/.live-merge-wording-n4o91pyc/home/data/promoted-local-only/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
+[exit 0]
+
+$ bin/fm-promote.sh promoted-local-only --mode local-only --yolo on --branch-prefix fix/
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+promoted promoted-local-only to ship mode=local-only yolo=on (teardown protection restored)
+wrote ship instructions for mode=local-only: {run-worktree}/.live-merge-wording-n4o91pyc/home/data/promoted-local-only/ship-instructions.md
+next: FM_HOME={run-worktree}/.live-merge-wording-n4o91pyc/home bin/fm-send.sh fm-promoted-local-only "$(cat {run-worktree}/.live-merge-wording-n4o91pyc/home/data/promoted-local-only/ship-instructions.md)"
+[exit 0]
+
+Generated local-only rule: 1. Never push to any remote and never open a PR. Work only on your `fix/promoted-local-only` branch; firstmate handles the merge into local `main`.
+
+Generated local-only rule: 1. Never push to any remote and never open a PR. Work only on your `fix/promoted-local-only` branch; firstmate handles the merge into local `main`.
+
+$ bin/fm-brief.sh fresh-local-only synthetic-project --mode local-only --branch-prefix fix/
+scaffolded: {run-worktree}/.live-merge-wording-n4o91pyc/home/data/fresh-local-only/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+[exit 0]
+
+Generated local-only rule: 1. Never push to any remote and never open a PR. Work only on your `fix/fresh-local-only` branch; firstmate handles the merge into local `main`.
+
+Removed disposable lab: {run-worktree}/.live-merge-wording-n4o91pyc

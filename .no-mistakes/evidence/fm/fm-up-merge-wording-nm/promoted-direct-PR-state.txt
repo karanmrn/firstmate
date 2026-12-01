@@ -1,0 +1,5 @@
+harness=codex
+kind=ship
+mode=direct-PR
+yolo=on
+branch=fix/promoted-direct-PR

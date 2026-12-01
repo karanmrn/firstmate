@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Generate PR-based ship briefs with default and named base branches",
+    "result": "pass"
+  },
+  {
+    "name": "Promote synthetic scouts with merge requests and yolo enabled while retaining worker handoff rules",
+    "result": "pass"
+  },
+  {
+    "name": "Generate a local-only brief without introducing PR delivery instructions",
+    "result": "pass"
+  }
+]
