@@ -27,7 +27,7 @@ GRACE=6
 CAPTURE_SECONDS=1
 
 file_mtime() {
-  if [ "$(uname)" = Darwin ]; then stat -f %m "$1" 2>/dev/null; else stat -c %Y "$1" 2>/dev/null; fi
+  if [ "$(uname)" = Darwin ]; then /usr/bin/stat -f %m "$1" 2>/dev/null; else stat -c %Y "$1" 2>/dev/null; fi
 }
 
 # A tmux whose pane capture takes <seconds> and counts its calls. A capture
@@ -47,6 +47,7 @@ case "\${1:-}" in
     else
       sleep "$seconds"
     fi
+    printf '%s\n' \$((n + 1)) > "$counter.completed"
     echo "pane"
     exit 0
     ;;
@@ -96,8 +97,8 @@ guard_verdict() {  # <dir> -> "down" or "ok"
 # guard ever called the live watcher down. Starts only once a first beacon exists.
 OBSERVED_MAX_AGE=0
 OBSERVED_DOWN=0
-observe() {  # <dir> <seconds>
-  local dir=$1 seconds=$2 beat end m age
+observe() {  # <dir> <seconds> [completed-captures]
+  local dir=$1 seconds=$2 required_captures=${3:-0} beat end m age captures
   beat="$dir/state/.last-watcher-beat"
   OBSERVED_MAX_AGE=0
   OBSERVED_DOWN=0
@@ -110,6 +111,10 @@ observe() {  # <dir> <seconds>
       [ "$age" -le "$OBSERVED_MAX_AGE" ] || OBSERVED_MAX_AGE=$age
       [ "$(guard_verdict "$dir")" != down ] || OBSERVED_DOWN=1
     fi
+    if [ "$required_captures" -gt 0 ]; then
+      captures=$(cat "$dir/captures.completed" 2>/dev/null || echo 0)
+      [ "$captures" -lt "$required_captures" ] || break
+    fi
     sleep 1
   done
   return 0
@@ -120,8 +125,9 @@ observe() {  # <dir> <seconds>
 test_slow_cycle_keeps_beacon_fresh() {
   local captures
   start_case slow-cycle 14 ""
-  observe "$CASE_DIR" 20 || { stop_case; fail "the watcher exited during a slow cycle: $(cat "$CASE_DIR/watch.out")"; }
-  captures=$(cat "$CASE_DIR/captures" 2>/dev/null || echo 0)
+  # Wait for a completed cycle under a separate deadline, without widening GRACE.
+  observe "$CASE_DIR" 90 14 || { stop_case; fail "the watcher exited during a slow cycle: $(cat "$CASE_DIR/watch.out")"; }
+  captures=$(cat "$CASE_DIR/captures.completed" 2>/dev/null || echo 0)
   stop_case
   [ "$captures" -ge 14 ] \
     || fail "the observation never covered a whole slow cycle ($captures captures), so it proves nothing"

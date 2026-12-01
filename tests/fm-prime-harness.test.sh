@@ -114,12 +114,17 @@ SH
   chmod +x "$fakebin/tmux"
   # Like the real Prime Agent, the fake sets PI_CODING_AGENT=true and the
   # kernel-owner marker for its tool, then runs the probe with whatever else the
-  # launch command left in the environment.
+  # launch command left in the environment. Its native process is prime-agent.
+  mkdir -p "$fakebin/native"
+  cp "$(command -v bash)" "$fakebin/native/prime-agent"
   cat > "$fakebin/prime-agent" <<'SH'
 #!/usr/bin/env bash
 set -u
 [ -n "${FM_FAKE_HARNESS_RESULT:-}" ] || exit 0
+exec "${BASH_SOURCE[0]%/*}/native/prime-agent" -c '
 PI_CODING_AGENT=true PRIME_AGENT_KERNEL_OWNER_PID=$$ "$FM_FAKE_HARNESS_PROBE" > "$FM_FAKE_HARNESS_RESULT"
+exit $?
+'
 SH
   chmod +x "$fakebin/prime-agent"
   fm_fake_exit0 "$fakebin" gh-axi gh
