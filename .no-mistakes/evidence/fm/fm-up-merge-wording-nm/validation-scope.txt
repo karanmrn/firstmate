@@ -1,0 +1,18 @@
+Tested head: 8ea46ce5fe3fae1b7593d17f3a0a43567c22cc0a
+Base: 8bfcc8832d002f6d864d0ecd1454b2ee41f96808
+
+Live product surface: bin/fm-brief.sh generated public worker briefs for no-mistakes, direct-PR and local-only in a marked disposable FM_HOME. The generated documents are retained beside this report.
+
+Live adversarial consumer check: bin/fm-pr-check.sh scan ran on synthetic task records and a synthetic GitHub URL with PATH=/usr/bin:/bin:/usr/sbin:/sbin. A ready done event followed by a merge-request note was not eligible. Appending the required final ready done event restored eligibility in both publishing modes. The scanner then refused registration because the synthetic task intentionally had no worktree. This proves local eligibility and fail-closed registration, not successful forge registration or a merge. No forge CLI calls were available on that PATH.
+
+Independent oracle: the recorded review decision requires the merge note before the final exact ready done line. A latest note hiding readiness is the adverse ordering.
+
+Supplemental existing targeted tests, each exit 0:
+- tests/fm-brief.test.sh::test_ship_modes_generate_clean_briefs
+- tests/fm-control-relaunch.test.sh::test_promoted_scout_relaunch_receives_the_current_delivery_contract
+- tests/fm-daemon.test.sh::test_housekeeping_overdue_queue_failure_resume_discards
+Only these selectors ran, through temporary runners containing the existing definitions and the selected invocation. The relaunch and daemon tests use existing test doubles and are not live harness proof.
+
+No live model interpretation, actual PR merge, or outer pipeline restart was attempted. The live surface under test was the emitted instruction contract and its status-consumer consequence. No screenshot applies to these text CLI and Markdown outputs.
+
+All executed commands completed. The marked lab, selector runners and fixture temporary directory were removed. No source changes were made. No background process remains from this test step.
