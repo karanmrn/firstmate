@@ -1,0 +1,9 @@
+Tested head: 5a1c1ff17db587a2b1df92314ddf6a2d713586c6
+Parents: e892eccfe84c568204137d498929bb0cb91e4e30 943dfabaea13ce0a6be715f3c1e360c7dd3355f1
+Base: ed0f290b38c9e054687b140cc50842a3660f5835
+Platform: Darwin arm64
+Codex CLI: 0.172.0
+Pi: 1.7.0
+hc: 0.1.21
+Calm image: Chrome screenshot of actual terminal captures rendered as HTML, not a native terminal screenshot.
+No tracked source or permanent tests were changed.

@@ -1,0 +1,19 @@
+{run-worktree}/.gate-test-tmp/watch-home
+count: 5
+tasks[5]{id,state,kind,repo,title,hold_kind,hold_until,held}:
+  due-hold,queued,task,"-",Due held task,captain,2026-12-02,no
+  future-hold,queued,task,"-",Future held task,captain,2099-01-01,yes
+  undated-hold,queued,task,"-",No date,captain,"-",yes
+  external-hold,queued,task,"-",External,external,2026-01-01,no
+  done-hold,done,task,"-",Answered,captain,2026-01-01,no
+help[2]:
+  - Run `tasks-axi show <id>` for full notes on a task
+  - Run `tasks-axi ready` to see unblocked queued work
+No reminder flag: watcher remained active and emitted no wake.
+check: captain hold due-hold recheck due 2026-12-02
+1796198171	1	check	captain-hold-due:due-hold:2026-12-02	check: captain hold due-hold recheck due 2026-12-02
+1796198171	1	check	captain-hold-due:due-hold:2026-12-02	check: captain hold due-hold recheck due 2026-12-02
+WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 11507.1796198171.TWnfVJ
+Restart: the delivered task/date pair did not fire again. Future, undated, external and done tasks emitted no wake.
+fm-park: refusing to park own-job: the worker declared a wait for its own running job (paused [wait=job])
+endpoint survives: sleep pid=14470

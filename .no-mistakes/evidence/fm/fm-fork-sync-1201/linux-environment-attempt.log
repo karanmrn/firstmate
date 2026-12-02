@@ -1,0 +1,2 @@
+time="2026-12-02T07:57:24Z" level=info msg="Terminal is not available, proceeding without opening an editor"
+time="2026-12-02T07:57:24Z" level=fatal msg="instance name `a` too long: `{run-worktree}/.gate-test-tmp/lima/a/ssh.sock.1234567890123456` must be less than UNIX_PATH_MAX=104 characters, but is 132"

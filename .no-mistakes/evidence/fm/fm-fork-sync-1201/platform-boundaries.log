@@ -1,0 +1,8 @@
+Host: Darwin arm64.
+Native Windows tools checked on PATH: cygpath, wine, qemu-system-x86_64, qemu-system-aarch64 were unavailable.
+The hc adapter fixture exercised Windows launch arguments on this host. That is not native Git Bash validation.
+Linux boot regression entry point: tests/fm-primary-boot.test.sh skipped because /proc/sys/kernel/random/boot_id and flock are absent.
+Docker CLI exists, but docker info failed: /var/run/docker.sock is absent, so no Docker daemon is available.
+A worktree-local Lima guest was attempted. Lima refused before creating it because the shortest named guest's SSH socket exceeded UNIX_PATH_MAX.
+The concrete Lima refusal is retained in linux-environment-attempt.log.
+No VM, system package, credential, application, global configuration or live Herdr fleet was changed.

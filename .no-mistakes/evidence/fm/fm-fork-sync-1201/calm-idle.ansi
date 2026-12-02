@@ -1,0 +1,30 @@
+
+ [38;2;228;138;122m[48;2;79;142;179m▀[49m▀█[39m  [2mv1.7.0[0m
+ [38;2;79;142;179m█▀[39m [38;2;234;182;93m█[39m [2mescape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more[0m
+ [2mPress ctrl+o to show full startup help and loaded resources.[0m
+
+ [2mPi can explain its own features and look up its docs. Ask it how to use or extend Pi.[0m
+
+[38;5;3m[Extensions][39m
+[2m  fm-calm.ts, provider.ts[0m
+
+
+ [38;5;3mWarning: fd not found. Offline mode enabled, skipping download.[39m
+
+ [38;5;3mWarning: tmux extended-keys is off. Modified Enter keys may not work. Add `set -g extended-keys
+[39m [38;5;3mon` to ~/.tmux.conf and restart tmux.[39m
+
+[34m. [33m(|)[34m .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ .[33m|^|[34m.*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*.
+[2m[39m────────────────────────────────────────────────────────────────────────────────────────────────────
+[0;7m [0m
+[2m────────────────────────────────────────────────────────────────────────────────────────────────────
+~/.no-mistakes/worktrees/48f6cc4ba3af/01M8TV5R034J9K9HTX8KQV95M3/.gate-test-tmp/calm-home/project...
+0.0%/4.1k (auto)                                                                             delayed
+
+
+
+
+
+
+

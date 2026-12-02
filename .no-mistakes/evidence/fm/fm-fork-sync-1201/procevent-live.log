@@ -1,0 +1,14 @@
+{run-worktree}/.gate-test-tmp/process-home
+registered: local-completion (lavish)
+reconciled: published=0 started=1 stopped=0 uncertain=0 failed=0
+SOURCE                       ADAPTER      OWNER      PENDING
+local-completion             lavish       live       0
+already owned: local-completion
+1796197969	1	check	procevent:local-completion:1	check: procevent lavish local-completion 1
+Captured result {run-worktree}/.gate-test-tmp/process-home/state/procevent-inbox/local-completion.1.result:
+LOCAL_PROCESS_COMPLETED
+handled: local-completion 1
+already-handled: local-completion 1
+retired: local-completion
+no sources registered
+swept: attempted=0

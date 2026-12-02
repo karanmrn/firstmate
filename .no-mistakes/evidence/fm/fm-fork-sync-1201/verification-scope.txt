@@ -1,0 +1,18 @@
+Live scope and independent expectations
+
+1. fm-brief.sh: explicit positive --closes reaches the generated worker contract. Omitted and invalid values do not invent an issue. Oracle: the documented ship-only issue contract.
+2. fm-procevent.sh: a real local blocking child produces a durable private result and a bounded wake. Duplicate starts do not duplicate the child. Repeated acknowledgement is idempotent. Oracle: the published runner lifecycle and wake protocol.
+3. fm-watch.sh and fm-park.sh: only an opted-in, due, unfinished captain hold fires. A delivered pair does not repeat after acknowledgement/restart. A worker waiting on its own job cannot be parked. Oracle: the watcher and park command contracts.
+4. Installed Codex: real app-server hook parser accepts the actual wrapper output and rejects malformed output. Oracle: the installed Codex hook consumer and known invalid hook cases.
+5. Installed Pi: actual Calm UI drifts at idle, warps during a local synthetic run, survives resize, settles, and persists its toggle. Oracle: docs/calm.md and the two-row resting/one-row working presentation contract. A synthetic provider supplies only response timing and text.
+6. Real hc and Rex private backends: shell creation, cwd, input, capture, target identity, refusal, and cleanup work through actual CLIs. Native Windows remains separate and untested.
+7. Boot safety on macOS: malformed/unknown lock refusal and a real installed Codex process's stand-down happen before endpoint mutation. This does not prove Linux cold boot or monitoring startup.
+
+Platform gaps
+Linux cold boot was not exercised. The macOS fixture suite capability-skipped, Docker had no daemon, and worktree-local Lima refused its long socket path.
+Native Windows hc launch and Git Bash process group parsing were not exercised. The native Windows environment is absent. Their portable fixtures are supplementary and are not live proof.
+
+Boundaries
+No full repository suite, linter, formatter, static-analysis command, build, CI, push, PR, or no-mistakes lifecycle phase ran here.
+The initial procevent regression walk reached its 180-second wrapper limit. The separate 600-second rerun completed successfully with exit 0, including its cleanup.
+All locally launched product servers, tmux sessions, browser children and process sources stopped. The disposable worktree fixtures were removed.

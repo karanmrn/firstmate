@@ -1,0 +1,17 @@
+{run-worktree}/.gate-test-tmp/boot-home
+refused: primary lock is unknown; inspect {run-worktree}/.gate-test-tmp/boot-home/state/.lock
+refused: primary lock is unknown; inspect {run-worktree}/.gate-test-tmp/boot-home/state/.lock
+34063 ~/.codex/packages/app-server-daemon/releases/0.167.0-aarch64-apple-darwin/bin/codex
+stand-down: primary pid=34063 already owns {run-worktree}/.gate-test-tmp/boot-home
+
+  Background server has incompatible feature settings
+  This session requires hooks to be disabled
+  These settings persist and can disable functionality for other clients. Restart may interrupt
+  active or queued work.
+  Restart will use these shared feature settings:
+    hooks = false
+
+
+  1. Run without daemon this time
+Malformed and non-harness locks refused. Real Codex owner caused stand-down before boot activation.
+Linux cold boot remains unavailable: Darwin has no /proc/sys/kernel/random/boot_id or flock.
