@@ -1,0 +1,198 @@
+Head: 86a2c7082e803ea5f1ff670d05a8d338e848310b
+Surface: real Firstmate scripts, tasks-axi markdown backend, synthetic isolated lab.
+$ {run-worktree}/bin/fm-lab-home.sh tmux-dir {run-worktree}/.held-live/lab
+/tmp/fml.z6WVja
+
+[exit=0]
+$ tmux -L fm-lab new-session -d -s primary -x 120 -y 40 -c {run-worktree}/.held-live/project
+
+[exit=0]
+$ tmux -L fm-lab display-message -p '#{socket_path},#{pid},0'
+/private/tmp/fml.z6WVja/tmux-502/fm-lab,33788,0
+
+[exit=0]
+$ ~/.local/bin/tasks-axi add relaunch-external 'Synthetic validation task' --kind ship --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: added relaunch-external (ship) -> Queued
+task:
+  id: relaunch-external
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start relaunch-external --file={run-worktree}/.held-live/lab/data/backlog.md` to move it to in flight
+  - Run `tasks-axi block relaunch-external --by <other> --file={run-worktree}/.held-live/lab/data/backlog.md` to record a dependency
+
+[exit=0]
+$ ~/.local/bin/tasks-axi start relaunch-external --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: start relaunch-external -> In flight
+help[1]:
+  - Run `tasks-axi done relaunch-external --pr <url> --file={run-worktree}/.held-live/lab/data/backlog.md` when it ships
+
+[exit=0]
+$ ~/.local/bin/tasks-axi hold relaunch-external --reason 'waiting for supplier' --kind external --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: hold relaunch-external -> held (external)
+task:
+  id: relaunch-external
+  title: Synthetic validation task
+  state: in_flight
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: waiting for supplier
+  hold_kind: external
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi unhold relaunch-external --file={run-worktree}/.held-live/lab/data/backlog.md` to resume dispatch
+  - Run `tasks-axi ready --include-held --file={run-worktree}/.held-live/lab/data/backlog.md` to review paused work
+
+[exit=0]
+$ git -C {run-worktree}/.held-live/project worktree add -q -b fm/relaunch-external {run-worktree}/.held-live/wt-relaunch-external
+
+[exit=0]
+$ tmux -L fm-lab new-window -d -t primary -n fm-relaunch-external -c {run-worktree}/.held-live/wt-relaunch-external
+
+[exit=0]
+$ {run-worktree}/bin/fm-control.sh relaunch-external relaunch --note 'Resume only after the hold is resolved.'
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-live/lab
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-live/lab
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+warning: {run-worktree}/.held-live/lab/data/relaunch-external/launch-brief.md records no ship branch; defaulting to legacy branch fm/relaunch-external
+error: this home's backlog item relaunch-external is held in state in_flight yes no (kind: external, reason: waiting for supplier); when the hold is resolved, run bin/fm-tasks-axi.sh unhold relaunch-external; refusing before creating its endpoint or local copy
+error: the replacement agent for relaunch-external could not be launched on claude
+error: relaunch-external's agent was stopped but the replacement did not launch; no agent is running, and its work plus the recorded progress note are preserved at {run-worktree}/.held-live/wt-relaunch-external
+
+[exit=1]
+$ tmux -L fm-lab list-windows -t primary -F '#{window_name} #{pane_current_command}'
+zsh zsh
+fm-relaunch-external zsh
+
+[exit=0]
+$ ~/.local/bin/tasks-axi show relaunch-external --file {run-worktree}/.held-live/lab/data/backlog.md
+task:
+  id: relaunch-external
+  title: Synthetic validation task
+  state: in_flight
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: waiting for supplier
+  hold_kind: external
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+
+[exit=0]
+Observed: refused replacement; original metadata, held backlog, shell endpoint and uncommitted work preserved.
+$ ~/.local/bin/tasks-axi add relaunch-captain 'Synthetic validation task' --kind ship --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: added relaunch-captain (ship) -> Queued
+task:
+  id: relaunch-captain
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start relaunch-captain --file={run-worktree}/.held-live/lab/data/backlog.md` to move it to in flight
+  - Run `tasks-axi block relaunch-captain --by <other> --file={run-worktree}/.held-live/lab/data/backlog.md` to record a dependency
+
+[exit=0]
+$ ~/.local/bin/tasks-axi start relaunch-captain --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: start relaunch-captain -> In flight
+help[1]:
+  - Run `tasks-axi done relaunch-captain --pr <url> --file={run-worktree}/.held-live/lab/data/backlog.md` when it ships
+
+[exit=0]
+$ {run-worktree}/bin/fm-captain-hold.sh hold relaunch-captain --reason 'Approve the change (budget £500).'
+relaunch-captain
+
+[exit=0]
+$ git -C {run-worktree}/.held-live/project worktree add -q -b fm/relaunch-captain {run-worktree}/.held-live/wt-relaunch-captain
+
+[exit=0]
+$ tmux -L fm-lab new-window -d -t primary -n fm-relaunch-captain -c {run-worktree}/.held-live/wt-relaunch-captain
+
+[exit=0]
+$ {run-worktree}/bin/fm-control.sh relaunch-captain relaunch --note 'Resume only after the hold is resolved.'
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-live/lab
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-live/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+warning: {run-worktree}/.held-live/lab/data/relaunch-captain/launch-brief.md records no ship branch; defaulting to legacy branch fm/relaunch-captain
+error: this home's backlog item relaunch-captain is held in state in_flight yes no (kind: captain, reason: "Approve the change (budget £500)."); after the captain decides, run bin/fm-captain-hold.sh answer relaunch-captain --decision-file <path> --release; refusing before creating its endpoint or local copy
+error: the replacement agent for relaunch-captain could not be launched on claude
+error: relaunch-captain's agent was stopped but the replacement did not launch; no agent is running, and its work plus the recorded progress note are preserved at {run-worktree}/.held-live/wt-relaunch-captain
+
+[exit=1]
+$ tmux -L fm-lab list-windows -t primary -F '#{window_name} #{pane_current_command}'
+zsh zsh
+fm-relaunch-external zsh
+fm-relaunch-captain zsh
+
+[exit=0]
+$ ~/.local/bin/tasks-axi show relaunch-captain --file {run-worktree}/.held-live/lab/data/backlog.md
+task:
+  id: relaunch-captain
+  title: Synthetic validation task
+  state: in_flight
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: "fm-hold-v1:QXBwcm92ZSB0aGUgY2hhbmdlIChidWRnZXQgwqM1MDApLg=="
+  hold_kind: captain
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: "Captain hold set: 2026-12-02T17:51:17Z"
+
+[exit=0]
+Observed: refused replacement; original metadata, held backlog, shell endpoint and uncommitted work preserved.
+SCENARIO PASSED

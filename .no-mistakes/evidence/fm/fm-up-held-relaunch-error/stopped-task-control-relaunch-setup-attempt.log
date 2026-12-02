@@ -1,0 +1,91 @@
+Head: 86a2c7082e803ea5f1ff670d05a8d338e848310b
+Surface: real Firstmate scripts, tasks-axi markdown backend, synthetic isolated lab.
+$ {run-worktree}/bin/fm-lab-home.sh tmux-dir {run-worktree}/.held-live/lab
+/tmp/fml.Omggel
+
+[exit=0]
+$ tmux -L fm-lab new-session -d -s primary -x 120 -y 40 -c {run-worktree}/.held-live/project
+
+[exit=0]
+$ ~/.local/bin/tasks-axi add relaunch-external 'Synthetic validation task' --kind ship --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: added relaunch-external (ship) -> Queued
+task:
+  id: relaunch-external
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start relaunch-external --file={run-worktree}/.held-live/lab/data/backlog.md` to move it to in flight
+  - Run `tasks-axi block relaunch-external --by <other> --file={run-worktree}/.held-live/lab/data/backlog.md` to record a dependency
+
+[exit=0]
+$ ~/.local/bin/tasks-axi start relaunch-external --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: start relaunch-external -> In flight
+help[1]:
+  - Run `tasks-axi done relaunch-external --pr <url> --file={run-worktree}/.held-live/lab/data/backlog.md` when it ships
+
+[exit=0]
+$ ~/.local/bin/tasks-axi hold relaunch-external --reason 'waiting for supplier' --kind external --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: hold relaunch-external -> held (external)
+task:
+  id: relaunch-external
+  title: Synthetic validation task
+  state: in_flight
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: waiting for supplier
+  hold_kind: external
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi unhold relaunch-external --file={run-worktree}/.held-live/lab/data/backlog.md` to resume dispatch
+  - Run `tasks-axi ready --include-held --file={run-worktree}/.held-live/lab/data/backlog.md` to review paused work
+
+[exit=0]
+$ git -C {run-worktree}/.held-live/project worktree add -q -b fm/relaunch-external {run-worktree}/.held-live/wt-relaunch-external
+
+[exit=0]
+$ tmux -L fm-lab new-window -d -t primary -n fm-relaunch-external -c {run-worktree}/.held-live/wt-relaunch-external
+
+[exit=0]
+$ {run-worktree}/bin/fm-control.sh relaunch-external relaunch --note 'Resume only after the hold is resolved.'
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-live/lab
+error: task relaunch-external's endpoint primary:fm-relaunch-external reads 'missing', but tmux absence cannot be proven from a task record: the record does not carry the endpoint's socket identity, and a server-wide window inventory only describes the tmux server this process addresses, so a window absent from it may still be alive on another; exit will not claim an agent stopped at an address it cannot trust, nor send lifecycle input to one
+error: relaunch of relaunch-external failed while stopping the old agent and its state is 'missing', so it was not proven stopped; its original instructions were restored and the durable record was retained for recovery
+
+[exit=1]
+Traceback (most recent call last):
+  File "~/.no-mistakes/evidence/01M8VXH6EX4760W5131YQ5F40J/drive-held-refusals.py", line 65, in scenario
+    fn(); result='pass'; reason=''
+    ~~^^
+  File "~/.no-mistakes/evidence/01M8VXH6EX4760W5131YQ5F40J/drive-held-refusals.py", line 110, in relaunch
+    check_refusal(p,id,kind,expected,'in_flight')
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.no-mistakes/evidence/01M8VXH6EX4760W5131YQ5F40J/drive-held-refusals.py", line 46, in check_refusal
+    assert f'is held in state {state} yes no' in p.stdout,p.stdout
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-live/lab
+error: task relaunch-external's endpoint primary:fm-relaunch-external reads 'missing', but tmux absence cannot be proven from a task record: the record does not carry the endpoint's socket identity, and a server-wide window inventory only describes the tmux server this process addresses, so a window absent from it may still be alive on another; exit will not claim an agent stopped at an address it cannot trust, nor send lifecycle input to one
+error: relaunch of relaunch-external failed while stopping the old agent and its state is 'missing', so it was not proven stopped; its original instructions were restored and the durable record was retained for recovery
+

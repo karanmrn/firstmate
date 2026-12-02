@@ -1,0 +1,306 @@
+Head: 86a2c7082e803ea5f1ff670d05a8d338e848310b
+Surface: real Firstmate scripts, tasks-axi markdown backend, synthetic isolated lab.
+$ {run-worktree}/bin/fm-afk-contract.sh enter --spend 2
+Away posture recorded at 2026-12-02T17:51:23Z: hold-for-return only. No phone channel is configured; anything that needs you waits for your return. No away instructions were recorded; the away session acts on standing authority only, and anything that needs you waits for your return. Destructive, irreversible, and security-sensitive actions are never pre-authorizable, whatever the words say. Expected return: not given. Spend cap: 2 concurrent workers.
+Away posture (recorded):
+  entered: 2026-12-02T17:51:23Z
+  expected return: not given
+  spend cap: 2 concurrent workers
+  reach: hold-for-return only. No phone channel is configured; anything that needs you waits for your return.
+  your words: (none)
+
+[exit=0]
+$ ~/.local/bin/tasks-axi add away-early-external 'Synthetic validation task' --kind ship --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: added away-early-external (ship) -> Queued
+task:
+  id: away-early-external
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start away-early-external --file={run-worktree}/.held-live/lab/data/backlog.md` to move it to in flight
+  - Run `tasks-axi block away-early-external --by <other> --file={run-worktree}/.held-live/lab/data/backlog.md` to record a dependency
+
+[exit=0]
+$ ~/.local/bin/tasks-axi hold away-early-external --reason 'waiting for approval' --kind external --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: hold away-early-external -> held (external)
+task:
+  id: away-early-external
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: waiting for approval
+  hold_kind: external
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi unhold away-early-external --file={run-worktree}/.held-live/lab/data/backlog.md` to resume dispatch
+  - Run `tasks-axi ready --include-held --file={run-worktree}/.held-live/lab/data/backlog.md` to review paused work
+
+[exit=0]
+$ {run-worktree}/bin/fm-spawn.sh away-early-external {run-worktree}/.held-live/project --mode no-mistakes --yolo off --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-live/lab
+note: new-task spawn (fm-spawn) proceeds for the supervision branch under the away-posture record: main is parked and its standing authority is relocated; this script's own gate still applies (docs/pi-supervision-branch.md "Postures")
+note: new-task spawn (fm-spawn) proceeds for the supervision branch under the away-posture record: main is parked and its standing authority is relocated; this script's own gate still applies (docs/pi-supervision-branch.md "Postures")
+error: spawn refused - backlog item away-early-external is held in state queued yes no (kind: external, reason: waiting for approval); when the hold is resolved, run bin/fm-tasks-axi.sh unhold away-early-external
+error: spawn refused - the supervision branch under the away-posture record may dispatch only queued unblocked work (already queued, or filed by the branch from the captain's away words); task away-early-external has no dispatchable backlog item in this home
+
+[exit=1]
+Observed: backlog bytes unchanged; no task metadata or worker copy created.
+$ ~/.local/bin/tasks-axi show away-early-external --file {run-worktree}/.held-live/lab/data/backlog.md
+task:
+  id: away-early-external
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: waiting for approval
+  hold_kind: external
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+
+[exit=0]
+$ ~/.local/bin/tasks-axi add away-early-captain 'Synthetic validation task' --kind ship --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: added away-early-captain (ship) -> Queued
+task:
+  id: away-early-captain
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start away-early-captain --file={run-worktree}/.held-live/lab/data/backlog.md` to move it to in flight
+  - Run `tasks-axi block away-early-captain --by <other> --file={run-worktree}/.held-live/lab/data/backlog.md` to record a dependency
+
+[exit=0]
+$ {run-worktree}/bin/fm-captain-hold.sh hold away-early-captain --reason 'waiting for approval'
+away-early-captain
+
+[exit=0]
+$ {run-worktree}/bin/fm-spawn.sh away-early-captain {run-worktree}/.held-live/project --mode no-mistakes --yolo off --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-live/lab
+note: new-task spawn (fm-spawn) proceeds for the supervision branch under the away-posture record: main is parked and its standing authority is relocated; this script's own gate still applies (docs/pi-supervision-branch.md "Postures")
+note: new-task spawn (fm-spawn) proceeds for the supervision branch under the away-posture record: main is parked and its standing authority is relocated; this script's own gate still applies (docs/pi-supervision-branch.md "Postures")
+error: spawn refused - backlog item away-early-captain is held in state queued yes no (kind: captain, reason: "waiting for approval"); after the captain decides, run bin/fm-captain-hold.sh answer away-early-captain --decision-file <path> --release
+error: spawn refused - the supervision branch under the away-posture record may dispatch only queued unblocked work (already queued, or filed by the branch from the captain's away words); task away-early-captain has no dispatchable backlog item in this home
+
+[exit=1]
+Observed: backlog bytes unchanged; no task metadata or worker copy created.
+$ ~/.local/bin/tasks-axi show away-early-captain --file {run-worktree}/.held-live/lab/data/backlog.md
+task:
+  id: away-early-captain
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: "fm-hold-v1:d2FpdGluZyBmb3IgYXBwcm92YWw="
+  hold_kind: captain
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: "Captain hold set: 2026-12-02T17:51:25Z"
+
+[exit=0]
+$ ~/.local/bin/tasks-axi add away-late-external 'Synthetic validation task' --kind ship --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: added away-late-external (ship) -> Queued
+task:
+  id: away-late-external
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start away-late-external --file={run-worktree}/.held-live/lab/data/backlog.md` to move it to in flight
+  - Run `tasks-axi block away-late-external --by <other> --file={run-worktree}/.held-live/lab/data/backlog.md` to record a dependency
+
+[exit=0]
+$ {run-worktree}/bin/fm-spawn.sh away-late-external {run-worktree}/.held-live/project --mode no-mistakes --yolo off --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-live/lab
+note: new-task spawn (fm-spawn) proceeds for the supervision branch under the away-posture record: main is parked and its standing authority is relocated; this script's own gate still applies (docs/pi-supervision-branch.md "Postures")
+note: new-task spawn (fm-spawn) proceeds for the supervision branch under the away-posture record: main is parked and its standing authority is relocated; this script's own gate still applies (docs/pi-supervision-branch.md "Postures")
+warning: {run-worktree}/.held-live/lab/data/away-late-external/launch-brief.md records no ship branch; defaulting to legacy branch fm/away-late-external
+error: spawn refused - backlog item away-late-external is held in state queued yes no (kind: external, reason: waiting for approval); when the hold is resolved, run bin/fm-tasks-axi.sh unhold away-late-external
+error: spawn refused - the supervision branch under the away-posture record may dispatch only queued unblocked work (already queued, or filed by the branch from the captain's away words); task away-late-external has no dispatchable backlog item in this home
+
+[exit=1]
+$ ~/.local/bin/tasks-axi show away-late-external --file {run-worktree}/.held-live/lab/data/backlog.md
+task:
+  id: away-late-external
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: waiting for approval
+  hold_kind: external
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+
+[exit=0]
+Observed: real hold introduced between reads; late preflight refused without metadata creation.
+$ ~/.local/bin/tasks-axi show away-late-external --file {run-worktree}/.held-live/lab/data/backlog.md
+task:
+  id: away-late-external
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: waiting for approval
+  hold_kind: external
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+
+[exit=0]
+$ ~/.local/bin/tasks-axi add away-late-captain 'Synthetic validation task' --kind ship --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: added away-late-captain (ship) -> Queued
+task:
+  id: away-late-captain
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start away-late-captain --file={run-worktree}/.held-live/lab/data/backlog.md` to move it to in flight
+  - Run `tasks-axi block away-late-captain --by <other> --file={run-worktree}/.held-live/lab/data/backlog.md` to record a dependency
+
+[exit=0]
+$ {run-worktree}/bin/fm-spawn.sh away-late-captain {run-worktree}/.held-live/project --mode no-mistakes --yolo off --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-live/lab
+note: new-task spawn (fm-spawn) proceeds for the supervision branch under the away-posture record: main is parked and its standing authority is relocated; this script's own gate still applies (docs/pi-supervision-branch.md "Postures")
+note: new-task spawn (fm-spawn) proceeds for the supervision branch under the away-posture record: main is parked and its standing authority is relocated; this script's own gate still applies (docs/pi-supervision-branch.md "Postures")
+warning: {run-worktree}/.held-live/lab/data/away-late-captain/launch-brief.md records no ship branch; defaulting to legacy branch fm/away-late-captain
+error: spawn refused - backlog item away-late-captain is held in state queued yes no (kind: captain, reason: waiting for approval); after the captain decides, run bin/fm-captain-hold.sh answer away-late-captain --decision-file <path> --release
+error: spawn refused - the supervision branch under the away-posture record may dispatch only queued unblocked work (already queued, or filed by the branch from the captain's away words); task away-late-captain has no dispatchable backlog item in this home
+
+[exit=1]
+$ ~/.local/bin/tasks-axi show away-late-captain --file {run-worktree}/.held-live/lab/data/backlog.md
+task:
+  id: away-late-captain
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: waiting for approval
+  hold_kind: captain
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+
+[exit=0]
+Observed: real hold introduced between reads; late preflight refused without metadata creation.
+$ ~/.local/bin/tasks-axi show away-late-captain --file {run-worktree}/.held-live/lab/data/backlog.md
+task:
+  id: away-late-captain
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: waiting for approval
+  hold_kind: captain
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+
+[exit=0]
+SCENARIO PASSED

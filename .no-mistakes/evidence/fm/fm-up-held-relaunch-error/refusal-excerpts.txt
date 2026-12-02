@@ -1,0 +1,22 @@
+attended-held-dispatch
+error: this home's backlog item attended-external-queue is held in state queued yes no (kind: external, reason: waiting for supplier); when the hold is resolved, run bin/fm-tasks-axi.sh unhold attended-external-queue; refusing before creating its endpoint or local copy
+error: this home's backlog item attended-captain-queue is held in state queued yes no (kind: captain, reason: "Approve the order (budget £500)\nbefore work resumes."); after the captain decides, run bin/fm-captain-hold.sh answer attended-captain-queue --decision-file <path> --release; refusing before creating its endpoint or local copy
+error: this home's backlog item attended-external-flight is held in state in_flight yes no (kind: external, reason: waiting for review); when the hold is resolved, run bin/fm-tasks-axi.sh unhold attended-external-flight; refusing before creating its endpoint or local copy
+
+legacy-empty-hold-reason
+error: this home's backlog item missing-reason is held in state queued yes no (kind: external, reason: unknown); when the hold is resolved, run bin/fm-tasks-axi.sh unhold missing-reason; refusing before creating its endpoint or local copy
+
+stopped-task-control-relaunch
+error: this home's backlog item relaunch-external is held in state in_flight yes no (kind: external, reason: waiting for supplier); when the hold is resolved, run bin/fm-tasks-axi.sh unhold relaunch-external; refusing before creating its endpoint or local copy
+error: this home's backlog item relaunch-captain is held in state in_flight yes no (kind: captain, reason: "Approve the change (budget £500)."); after the captain decides, run bin/fm-captain-hold.sh answer relaunch-captain --decision-file <path> --release; refusing before creating its endpoint or local copy
+
+away-early-and-concurrent-holds
+error: spawn refused - backlog item away-early-external is held in state queued yes no (kind: external, reason: waiting for approval); when the hold is resolved, run bin/fm-tasks-axi.sh unhold away-early-external
+error: spawn refused - backlog item away-early-captain is held in state queued yes no (kind: captain, reason: "waiting for approval"); after the captain decides, run bin/fm-captain-hold.sh answer away-early-captain --decision-file <path> --release
+error: spawn refused - backlog item away-late-external is held in state queued yes no (kind: external, reason: waiting for approval); when the hold is resolved, run bin/fm-tasks-axi.sh unhold away-late-external
+error: spawn refused - backlog item away-late-captain is held in state queued yes no (kind: captain, reason: waiting for approval); after the captain decides, run bin/fm-captain-hold.sh answer away-late-captain --decision-file <path> --release
+
+nonheld-dispatch-boundaries
+error: this home's backlog item boundary-blocked is not dispatchable in state queued no yes; refusing before creating its endpoint or local copy
+error: this home's backlog item boundary-done is not dispatchable in state done no no; refusing before creating its endpoint or local copy
+error: spawn refused - backlog item boundary-away-inflight is not dispatchable in state in_flight no no

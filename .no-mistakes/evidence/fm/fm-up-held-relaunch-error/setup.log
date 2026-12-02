@@ -1,0 +1,16 @@
+$ {run-worktree}/bin/fm-lab-home.sh create {run-worktree}/.held-live/lab
+{run-worktree}/.held-live/lab
+
+[exit=0]
+$ git init -q {run-worktree}/.held-live/project
+
+[exit=0]
+$ git -C {run-worktree}/.held-live/project -c user.name=Fixture -c user.email=fixture@example.invalid commit -q --allow-empty -m fixture
+
+[exit=0]
+$ git -C {run-worktree}/.held-live/project remote add origin {run-worktree}/.held-live/origin.git
+
+[exit=0]
+$ git clone -q --bare {run-worktree}/.held-live/project {run-worktree}/.held-live/origin.git
+
+[exit=0]

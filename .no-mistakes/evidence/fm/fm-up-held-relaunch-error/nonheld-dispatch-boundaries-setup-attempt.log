@@ -1,0 +1,231 @@
+Head: 86a2c7082e803ea5f1ff670d05a8d338e848310b
+Surface: real Firstmate scripts, tasks-axi markdown backend, synthetic isolated lab.
+$ ~/.local/bin/tasks-axi add boundary-blocked 'Synthetic validation task' --kind ship --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: added boundary-blocked (ship) -> Queued
+task:
+  id: boundary-blocked
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start boundary-blocked --file={run-worktree}/.held-live/lab/data/backlog.md` to move it to in flight
+  - Run `tasks-axi block boundary-blocked --by <other> --file={run-worktree}/.held-live/lab/data/backlog.md` to record a dependency
+
+[exit=0]
+$ ~/.local/bin/tasks-axi add unresolved-dependency 'Synthetic validation task' --kind ship --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: added unresolved-dependency (ship) -> Queued
+task:
+  id: unresolved-dependency
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start unresolved-dependency --file={run-worktree}/.held-live/lab/data/backlog.md` to move it to in flight
+  - Run `tasks-axi block unresolved-dependency --by <other> --file={run-worktree}/.held-live/lab/data/backlog.md` to record a dependency
+
+[exit=0]
+$ ~/.local/bin/tasks-axi block boundary-blocked --by unresolved-dependency --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: block boundary-blocked -> blocked-by unresolved-dependency
+help[2]:
+  - Run `tasks-axi unblock boundary-blocked --by <other> --file={run-worktree}/.held-live/lab/data/backlog.md` to clear it
+  - Run `tasks-axi ready --file={run-worktree}/.held-live/lab/data/backlog.md` to see what is still dispatchable
+
+[exit=0]
+$ {run-worktree}/bin/fm-spawn.sh boundary-blocked {run-worktree}/.held-live/project --mode no-mistakes --yolo off --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-live/lab
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+warning: {run-worktree}/.held-live/lab/data/boundary-blocked/launch-brief.md records no ship branch; defaulting to legacy branch fm/boundary-blocked
+error: this home's backlog item boundary-blocked is not dispatchable in state queued no yes; refusing before creating its endpoint or local copy
+
+[exit=1]
+Observed: backlog bytes unchanged; no task metadata or worker copy created.
+$ ~/.local/bin/tasks-axi show boundary-blocked --file {run-worktree}/.held-live/lab/data/backlog.md
+task:
+  id: boundary-blocked
+  title: Synthetic validation task
+  state: queued
+  blocked: yes
+  blocked_by: unresolved-dependency
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: "blocked-by:unresolved-dependency"
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi unblock boundary-blocked --by <other> --file={run-worktree}/.held-live/lab/data/backlog.md` to clear a blocker
+  - Run `tasks-axi start boundary-blocked --file={run-worktree}/.held-live/lab/data/backlog.md` to move it to in flight
+
+[exit=0]
+$ ~/.local/bin/tasks-axi add boundary-done 'Synthetic validation task' --kind ship --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: added boundary-done (ship) -> Queued
+task:
+  id: boundary-done
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start boundary-done --file={run-worktree}/.held-live/lab/data/backlog.md` to move it to in flight
+  - Run `tasks-axi block boundary-done --by <other> --file={run-worktree}/.held-live/lab/data/backlog.md` to record a dependency
+
+[exit=0]
+$ ~/.local/bin/tasks-axi done boundary-done --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: done boundary-done -> Done
+help[1]:
+  - Run `tasks-axi ready --file={run-worktree}/.held-live/lab/data/backlog.md` to dispatch work unblocked by this
+
+[exit=0]
+$ {run-worktree}/bin/fm-spawn.sh boundary-done {run-worktree}/.held-live/project --mode no-mistakes --yolo off --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-live/lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+warning: {run-worktree}/.held-live/lab/data/boundary-done/launch-brief.md records no ship branch; defaulting to legacy branch fm/boundary-done
+error: this home's backlog item boundary-done is not dispatchable in state done no no; refusing before creating its endpoint or local copy
+
+[exit=1]
+Observed: backlog bytes unchanged; no task metadata or worker copy created.
+$ ~/.local/bin/tasks-axi show boundary-done --file {run-worktree}/.held-live/lab/data/backlog.md
+task:
+  id: boundary-done
+  title: Synthetic validation task
+  state: done
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: "-"
+  closed: 2026-12-02
+  deps: none
+  links: none
+  body: ""
+
+[exit=0]
+$ ~/.local/bin/tasks-axi add boundary-away-inflight 'Synthetic validation task' --kind ship --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: added boundary-away-inflight (ship) -> Queued
+task:
+  id: boundary-away-inflight
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start boundary-away-inflight --file={run-worktree}/.held-live/lab/data/backlog.md` to move it to in flight
+  - Run `tasks-axi block boundary-away-inflight --by <other> --file={run-worktree}/.held-live/lab/data/backlog.md` to record a dependency
+
+[exit=0]
+$ ~/.local/bin/tasks-axi start boundary-away-inflight --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: start boundary-away-inflight -> In flight
+help[1]:
+  - Run `tasks-axi done boundary-away-inflight --pr <url> --file={run-worktree}/.held-live/lab/data/backlog.md` when it ships
+
+[exit=0]
+$ {run-worktree}/bin/fm-afk-contract.sh enter --spend 2
+fm-afk-contract: away posture already recorded at 2026-12-02T17:50:20Z; a refresh leaves it untouched
+fm-afk-contract: the expected return and spend cap given with this refresh were not applied; enter new words to replace the mandate
+Away posture recorded at 2026-12-02T17:50:20Z: hold-for-return only. No phone channel is configured; anything that needs you waits for your return. No away instructions were recorded; the away session acts on standing authority only, and anything that needs you waits for your return. Destructive, irreversible, and security-sensitive actions are never pre-authorizable, whatever the words say. Expected return: not given. Spend cap: 2 concurrent workers.
+Away posture (recorded):
+  entered: 2026-12-02T17:50:20Z
+  expected return: not given
+  spend cap: 2 concurrent workers
+  reach: hold-for-return only. No phone channel is configured; anything that needs you waits for your return.
+  your words: (none)
+
+[exit=0]
+$ {run-worktree}/bin/fm-spawn.sh boundary-away-inflight {run-worktree}/.held-live/project --mode no-mistakes --yolo off --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-live/lab
+note: new-task spawn (fm-spawn) proceeds for the supervision branch under the away-posture record: main is parked and its standing authority is relocated; this script's own gate still applies (docs/pi-supervision-branch.md "Postures")
+note: new-task spawn (fm-spawn) proceeds for the supervision branch under the away-posture record: main is parked and its standing authority is relocated; this script's own gate still applies (docs/pi-supervision-branch.md "Postures")
+error: spawn refused - backlog item boundary-away-inflight is not dispatchable in state in_flight no no
+error: spawn refused - the supervision branch under the away-posture record may dispatch only queued unblocked work (already queued, or filed by the branch from the captain's away words); task boundary-away-inflight has no dispatchable backlog item in this home
+
+[exit=1]
+Observed: backlog bytes unchanged; no task metadata or worker copy created.
+$ ~/.local/bin/tasks-axi show boundary-away-inflight --file {run-worktree}/.held-live/lab/data/backlog.md
+task:
+  id: boundary-away-inflight
+  title: Synthetic validation task
+  state: in_flight
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+
+[exit=0]
+SCENARIO PASSED

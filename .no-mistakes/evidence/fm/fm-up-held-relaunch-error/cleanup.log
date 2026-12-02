@@ -1,0 +1,8 @@
+$ tmux -L fm-lab kill-server
+
+[exit=0]
+$ {run-worktree}/bin/fm-lab-home.sh teardown {run-worktree}/.held-live/lab
+
+[exit=0]
+All foreground product commands finished. Private tmux server stopped.
+Removed disposable Git repositories, marked lab home, and focused-test runners. Worktree clean; tested head unchanged.

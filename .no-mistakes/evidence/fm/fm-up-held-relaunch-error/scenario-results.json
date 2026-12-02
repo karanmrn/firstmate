@@ -1,18 +1,37 @@
 [
   {
-    "name": "external-held-relaunch",
-    "result": "pass"
+    "name": "attended-held-dispatch",
+    "result": "pass",
+    "live": true,
+    "evidence": "~/.no-mistakes/evidence/01M8VXH6EX4760W5131YQ5F40J/attended-held-dispatch.log",
+    "reason": ""
   },
   {
-    "name": "captain-held-relaunch",
-    "result": "pass"
+    "name": "legacy-empty-hold-reason",
+    "result": "pass",
+    "live": true,
+    "evidence": "~/.no-mistakes/evidence/01M8VXH6EX4760W5131YQ5F40J/legacy-empty-hold-reason.log",
+    "reason": ""
   },
   {
-    "name": "fresh-held-spawn",
-    "result": "pass"
+    "name": "stopped-task-control-relaunch",
+    "result": "pass",
+    "live": true,
+    "evidence": "~/.no-mistakes/evidence/01M8VXH6EX4760W5131YQ5F40J/stopped-task-control-relaunch.log",
+    "reason": ""
+  },
+  {
+    "name": "away-early-and-concurrent-holds",
+    "result": "pass",
+    "live": true,
+    "evidence": "~/.no-mistakes/evidence/01M8VXH6EX4760W5131YQ5F40J/away-early-and-concurrent-holds.log",
+    "reason": ""
   },
   {
     "name": "nonheld-dispatch-boundaries",
-    "result": "pass"
+    "result": "pass",
+    "live": true,
+    "evidence": "~/.no-mistakes/evidence/01M8VXH6EX4760W5131YQ5F40J/nonheld-dispatch-boundaries.log",
+    "reason": ""
   }
 ]

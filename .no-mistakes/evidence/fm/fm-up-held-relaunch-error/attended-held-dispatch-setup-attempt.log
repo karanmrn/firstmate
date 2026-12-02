@@ -1,0 +1,223 @@
+Head: 86a2c7082e803ea5f1ff670d05a8d338e848310b
+Surface: real Firstmate scripts, tasks-axi markdown backend, synthetic isolated lab.
+$ ~/.local/bin/tasks-axi add attended-external-queue 'Synthetic validation task' --kind ship --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: added attended-external-queue (ship) -> Queued
+task:
+  id: attended-external-queue
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start attended-external-queue --file={run-worktree}/.held-live/lab/data/backlog.md` to move it to in flight
+  - Run `tasks-axi block attended-external-queue --by <other> --file={run-worktree}/.held-live/lab/data/backlog.md` to record a dependency
+
+[exit=0]
+$ ~/.local/bin/tasks-axi hold attended-external-queue --reason 'waiting for supplier' --kind external --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: hold attended-external-queue -> held (external)
+task:
+  id: attended-external-queue
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: waiting for supplier
+  hold_kind: external
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi unhold attended-external-queue --file={run-worktree}/.held-live/lab/data/backlog.md` to resume dispatch
+  - Run `tasks-axi ready --include-held --file={run-worktree}/.held-live/lab/data/backlog.md` to review paused work
+
+[exit=0]
+$ {run-worktree}/bin/fm-spawn.sh attended-external-queue {run-worktree}/.held-live/project --mode no-mistakes --yolo off --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-live/lab
+warning: {run-worktree}/.held-live/lab/data/attended-external-queue/launch-brief.md records no ship branch; defaulting to legacy branch fm/attended-external-queue
+error: this home's backlog item attended-external-queue is held in state queued yes no (kind: external, reason: waiting for supplier); when the hold is resolved, run bin/fm-tasks-axi.sh unhold attended-external-queue; refusing before creating its endpoint or local copy
+
+[exit=1]
+Observed: backlog bytes unchanged; no task metadata or worker copy created.
+$ ~/.local/bin/tasks-axi show attended-external-queue --file {run-worktree}/.held-live/lab/data/backlog.md
+task:
+  id: attended-external-queue
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: waiting for supplier
+  hold_kind: external
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+
+[exit=0]
+$ ~/.local/bin/tasks-axi add attended-captain-queue 'Synthetic validation task' --kind ship --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: added attended-captain-queue (ship) -> Queued
+task:
+  id: attended-captain-queue
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start attended-captain-queue --file={run-worktree}/.held-live/lab/data/backlog.md` to move it to in flight
+  - Run `tasks-axi block attended-captain-queue --by <other> --file={run-worktree}/.held-live/lab/data/backlog.md` to record a dependency
+
+[exit=0]
+$ {run-worktree}/bin/fm-captain-hold.sh hold attended-captain-queue --reason 'Approve the order (budget £500)
+before work resumes.'
+attended-captain-queue
+
+[exit=0]
+$ {run-worktree}/bin/fm-spawn.sh attended-captain-queue {run-worktree}/.held-live/project --mode no-mistakes --yolo off --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-live/lab
+warning: {run-worktree}/.held-live/lab/data/attended-captain-queue/launch-brief.md records no ship branch; defaulting to legacy branch fm/attended-captain-queue
+error: this home's backlog item attended-captain-queue is held in state queued yes no (kind: captain, reason: "Approve the order (budget £500)\nbefore work resumes."); after the captain decides, run bin/fm-captain-hold.sh answer attended-captain-queue --decision-file <path> --release; refusing before creating its endpoint or local copy
+
+[exit=1]
+Observed: backlog bytes unchanged; no task metadata or worker copy created.
+$ ~/.local/bin/tasks-axi show attended-captain-queue --file {run-worktree}/.held-live/lab/data/backlog.md
+task:
+  id: attended-captain-queue
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: "fm-hold-v1:QXBwcm92ZSB0aGUgb3JkZXIgKGJ1ZGdldCDCozUwMCkKYmVmb3JlIHdvcmsgcmVzdW1lcy4="
+  hold_kind: captain
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: "Captain hold set: 2026-12-02T17:50:07Z"
+
+[exit=0]
+$ ~/.local/bin/tasks-axi add attended-external-flight 'Synthetic validation task' --kind ship --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: added attended-external-flight (ship) -> Queued
+task:
+  id: attended-external-flight
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start attended-external-flight --file={run-worktree}/.held-live/lab/data/backlog.md` to move it to in flight
+  - Run `tasks-axi block attended-external-flight --by <other> --file={run-worktree}/.held-live/lab/data/backlog.md` to record a dependency
+
+[exit=0]
+$ ~/.local/bin/tasks-axi start attended-external-flight --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: start attended-external-flight -> In flight
+help[1]:
+  - Run `tasks-axi done attended-external-flight --pr <url> --file={run-worktree}/.held-live/lab/data/backlog.md` when it ships
+
+[exit=0]
+$ ~/.local/bin/tasks-axi hold attended-external-flight --reason 'waiting for review' --kind external --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: hold attended-external-flight -> held (external)
+task:
+  id: attended-external-flight
+  title: Synthetic validation task
+  state: in_flight
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: waiting for review
+  hold_kind: external
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi unhold attended-external-flight --file={run-worktree}/.held-live/lab/data/backlog.md` to resume dispatch
+  - Run `tasks-axi ready --include-held --file={run-worktree}/.held-live/lab/data/backlog.md` to review paused work
+
+[exit=0]
+$ {run-worktree}/bin/fm-spawn.sh attended-external-flight {run-worktree}/.held-live/project --mode no-mistakes --yolo off --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-live/lab
+warning: {run-worktree}/.held-live/lab/data/attended-external-flight/launch-brief.md records no ship branch; defaulting to legacy branch fm/attended-external-flight
+error: this home's backlog item attended-external-flight is held in state in_flight yes no (kind: external, reason: waiting for review); when the hold is resolved, run bin/fm-tasks-axi.sh unhold attended-external-flight; refusing before creating its endpoint or local copy
+
+[exit=1]
+Observed: backlog bytes unchanged; no task metadata or worker copy created.
+$ ~/.local/bin/tasks-axi show attended-external-flight --file {run-worktree}/.held-live/lab/data/backlog.md
+task:
+  id: attended-external-flight
+  title: Synthetic validation task
+  state: in_flight
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: waiting for review
+  hold_kind: external
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+
+[exit=0]
+SCENARIO PASSED

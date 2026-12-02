@@ -1,0 +1,81 @@
+Head: 86a2c7082e803ea5f1ff670d05a8d338e848310b
+Surface: real Firstmate scripts, tasks-axi markdown backend, synthetic isolated lab.
+$ ~/.local/bin/tasks-axi add missing-reason 'Synthetic validation task' --kind ship --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: added missing-reason (ship) -> Queued
+task:
+  id: missing-reason
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi start missing-reason --file={run-worktree}/.held-live/lab/data/backlog.md` to move it to in flight
+  - Run `tasks-axi block missing-reason --by <other> --file={run-worktree}/.held-live/lab/data/backlog.md` to record a dependency
+
+[exit=0]
+$ ~/.local/bin/tasks-axi hold missing-reason --reason placeholder --kind external --file {run-worktree}/.held-live/lab/data/backlog.md
+ok: hold missing-reason -> held (external)
+task:
+  id: missing-reason
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: placeholder
+  hold_kind: external
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi unhold missing-reason --file={run-worktree}/.held-live/lab/data/backlog.md` to resume dispatch
+  - Run `tasks-axi ready --include-held --file={run-worktree}/.held-live/lab/data/backlog.md` to review paused work
+
+[exit=0]
+$ ~/.local/bin/tasks-axi show missing-reason --file {run-worktree}/.held-live/lab/data/backlog.md
+task:
+  id: missing-reason
+  title: Synthetic validation task
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: ""
+  hold_kind: external
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+
+[exit=0]
+$ {run-worktree}/bin/fm-spawn.sh missing-reason {run-worktree}/.held-live/project --mode no-mistakes --yolo off --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-live/lab
+warning: {run-worktree}/.held-live/lab/data/missing-reason/launch-brief.md records no ship branch; defaulting to legacy branch fm/missing-reason
+error: this home's backlog item missing-reason is held in state queued yes no (kind: external, reason: unknown); when the hold is resolved, run bin/fm-tasks-axi.sh unhold missing-reason; refusing before creating its endpoint or local copy
+
+[exit=1]
+Observed: backlog bytes unchanged; no task metadata or worker copy created.
+SCENARIO PASSED
