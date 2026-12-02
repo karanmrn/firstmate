@@ -1,0 +1,31 @@
+Product head: 77723d7d2ef3c812a7dc0d16e0079e83c2447d6c
+Real tools: 0.2.6 tmux 3.8
+Surface: real Firstmate CLI, real tasks-axi markdown backend, real private 120x40 tmux session, synthetic stopped tasks. No harness or backend stubs.
+$ bin/fm-control.sh live-external relaunch --note Resume after checking hold
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-lab
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-lab
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+warning: {run-worktree}/.held-lab/data/live-external/launch-brief.md records no ship branch; defaulting to legacy branch fm/live-external
+warning: {run-worktree}/.held-lab/data/live-external/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+error: this home's backlog item live-external is held in state in_flight yes no (kind: external, reason: waiting for supplier); when the hold is resolved, run bin/fm-tasks-axi.sh unhold live-external; refusing before creating its endpoint or local copy
+error: the replacement agent for live-external could not be launched on claude
+error: live-external's agent was stopped but the replacement did not launch; no agent is running, and its work plus the recorded progress note are preserved at {run-worktree}/.held-lab/wt
+
+exit_status: 1
+DRIVER ERROR: AssertionError('endpoint inventory or shell identity changed')
+Private tmux cleanup exit_status: 0
+Disposable lab removed.
+Traceback (most recent call last):
+  File "{run-worktree}/tests/.held-live.py", line 81, in <module>
+    refuse('live-external',['fm-control.sh','live-external','relaunch','--note','Resume after checking hold'],['held in state in_flight yes no','kind: external','waiting for supplier','bin/fm-tasks-axi.sh unhold live-external'])
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "{run-worktree}/tests/.held-live.py", line 53, in refuse
+    assert inventory==windows(), 'endpoint inventory or shell identity changed'
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: endpoint inventory or shell identity changed

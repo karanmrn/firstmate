@@ -1,0 +1,6 @@
+held relaunch output: warning: /private/var/folders/j_/wjtv52sn0vx4tgwpwzmq50vw0000gp/T/fm-control-relaunch.dRMEwf/held-relaunch-16591/home/data/rlheld/launch-brief.md records no ship branch; defaulting to legacy branch fm/rlheld
+warning: /private/var/folders/j_/wjtv52sn0vx4tgwpwzmq50vw0000gp/T/fm-control-relaunch.dRMEwf/held-relaunch-16591/home/data/rlheld/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+error: this home's backlog item rlheld is held in state in_flight yes no (kind: external, reason: waiting for supplier); when the hold is resolved, run bin/fm-tasks-axi.sh unhold rlheld; refusing before creating its endpoint or local copy
+error: the replacement agent for rlheld could not be launched on claude
+error: rlheld's agent was stopped but the replacement did not launch; no agent is running, and its work plus the recorded progress note are preserved at /private/var/folders/j_/wjtv52sn0vx4tgwpwzmq50vw0000gp/T/fm-control-relaunch.dRMEwf/held-relaunch-16591/wt
+ok - relaunch explains a held backlog item without clearing it

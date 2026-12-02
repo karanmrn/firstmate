@@ -1,0 +1,195 @@
+Product head: 77723d7d2ef3c812a7dc0d16e0079e83c2447d6c
+Real tools: 0.2.6 tmux 3.8
+Surface: real Firstmate CLI, real tasks-axi markdown backend, real private 120x40 tmux session, synthetic stopped tasks. No harness or backend stubs.
+$ bin/fm-control.sh live-external relaunch --note Resume after checking hold
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-lab
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-lab
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+warning: {run-worktree}/.held-lab/data/live-external/launch-brief.md records no ship branch; defaulting to legacy branch fm/live-external
+warning: {run-worktree}/.held-lab/data/live-external/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+error: this home's backlog item live-external is held in state in_flight yes no (kind: external, reason: waiting for supplier); when the hold is resolved, run bin/fm-tasks-axi.sh unhold live-external; refusing before creating its endpoint or local copy
+error: the replacement agent for live-external could not be launched on claude
+error: live-external's agent was stopped but the replacement did not launch; no agent is running, and its work plus the recorded progress note are preserved at {run-worktree}/.held-lab/wt
+
+exit_status: 1
+Endpoint inventory before: @0:tmux:1108:{run-worktree}/.held-lab/wt
+@1:fm-live-external:1313:{run-worktree}/.held-lab/wt
+ after: @0:tmux:1108:{run-worktree}/.held-lab/wt
+@1:fm-live-external:1313:{run-worktree}/.held-lab/wt
+
+Observed: backlog and hold unchanged, task metadata unchanged, endpoint inventory and shell PID unchanged, committed and uncommitted work preserved.
+task:
+  id: live-external
+  title: Disposable held-relaunch validation
+  state: in_flight
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: waiting for supplier
+  hold_kind: external
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+
+live-captain
+
+$ bin/fm-control.sh live-captain relaunch --note Attempt a held restart
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-lab
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+warning: {run-worktree}/.held-lab/data/live-captain/launch-brief.md records no ship branch; defaulting to legacy branch fm/live-captain
+warning: {run-worktree}/.held-lab/data/live-captain/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+error: this home's backlog item live-captain is held in state in_flight yes no (kind: captain, reason: "Approve (scope)\nCheck the release decision"); after the captain decides, run bin/fm-captain-hold.sh answer live-captain --decision-file <path> --release; refusing before creating its endpoint or local copy
+error: the replacement agent for live-captain could not be launched on claude
+error: live-captain's agent was stopped but the replacement did not launch; no agent is running, and its work plus the recorded progress note are preserved at {run-worktree}/.held-lab/wt
+
+exit_status: 1
+Endpoint inventory before: @0:tmux:1108:{run-worktree}/.held-lab/wt
+@1:fm-live-external:1313:{run-worktree}/.held-lab/wt
+@2:fm-live-captain:5212:{run-worktree}/.held-lab/wt
+ after: @0:tmux:1108:{run-worktree}/.held-lab/wt
+@1:fm-live-external:1313:{run-worktree}/.held-lab/wt
+@2:fm-live-captain:5212:{run-worktree}/.held-lab/wt
+
+Observed: backlog and hold unchanged, task metadata unchanged, endpoint inventory and shell PID unchanged, committed and uncommitted work preserved.
+task:
+  id: live-captain
+  title: Disposable held-relaunch validation
+  state: in_flight
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: "fm-hold-v1:QXBwcm92ZSAoc2NvcGUpCkNoZWNrIHRoZSByZWxlYXNlIGRlY2lzaW9u"
+  hold_kind: captain
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: "Captain hold set: 2026-12-02T08:43:53Z"
+
+$ bin/fm-spawn.sh fresh-external {run-worktree}/.held-lab/repo --mode no-mistakes --yolo off --harness claude --backend tmux
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+warning: {run-worktree}/.held-lab/data/fresh-external/launch-brief.md records no ship branch; defaulting to legacy branch fm/fresh-external
+warning: {run-worktree}/.held-lab/data/fresh-external/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+error: this home's backlog item fresh-external is held in state queued yes no (kind: external, reason: Await supplier response); when the hold is resolved, run bin/fm-tasks-axi.sh unhold fresh-external; refusing before creating its endpoint or local copy
+
+exit_status: 1
+Endpoint inventory before: @0:tmux:1108:{run-worktree}/.held-lab/wt
+@1:fm-live-external:1313:{run-worktree}/.held-lab/wt
+@2:fm-live-captain:5212:{run-worktree}/.held-lab/wt
+ after: @0:tmux:1108:{run-worktree}/.held-lab/wt
+@1:fm-live-external:1313:{run-worktree}/.held-lab/wt
+@2:fm-live-captain:5212:{run-worktree}/.held-lab/wt
+
+Observed: backlog and hold unchanged, task metadata unchanged, endpoint inventory and shell PID unchanged, committed and uncommitted work preserved.
+task:
+  id: fresh-external
+  title: Disposable held-relaunch validation
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: Await supplier response
+  hold_kind: external
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: ""
+
+$ bin/fm-spawn.sh fresh-captain {run-worktree}/.held-lab/repo --mode no-mistakes --yolo off --harness claude --backend tmux
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+warning: {run-worktree}/.held-lab/data/fresh-captain/launch-brief.md records no ship branch; defaulting to legacy branch fm/fresh-captain
+warning: {run-worktree}/.held-lab/data/fresh-captain/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+error: this home's backlog item fresh-captain is held in state queued yes no (kind: captain, reason: "Await an explicit release"); after the captain decides, run bin/fm-captain-hold.sh answer fresh-captain --decision-file <path> --release; refusing before creating its endpoint or local copy
+
+exit_status: 1
+Endpoint inventory before: @0:tmux:1108:{run-worktree}/.held-lab/wt
+@1:fm-live-external:1313:{run-worktree}/.held-lab/wt
+@2:fm-live-captain:5212:{run-worktree}/.held-lab/wt
+ after: @0:tmux:1108:{run-worktree}/.held-lab/wt
+@1:fm-live-external:1313:{run-worktree}/.held-lab/wt
+@2:fm-live-captain:5212:{run-worktree}/.held-lab/wt
+
+Observed: backlog and hold unchanged, task metadata unchanged, endpoint inventory and shell PID unchanged, committed and uncommitted work preserved.
+task:
+  id: fresh-captain
+  title: Disposable held-relaunch validation
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: "fm-hold-v1:QXdhaXQgYW4gZXhwbGljaXQgcmVsZWFzZQ=="
+  hold_kind: captain
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: none
+  links: none
+  body: "Captain hold set: 2026-12-02T08:44:01Z"
+
+$ bin/fm-spawn.sh live-blocked {run-worktree}/.held-lab/repo --mode no-mistakes --yolo off --harness claude --backend tmux
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.held-lab
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+warning: {run-worktree}/.held-lab/data/live-blocked/launch-brief.md records no ship branch; defaulting to legacy branch fm/live-blocked
+warning: {run-worktree}/.held-lab/data/live-blocked/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+error: this home's backlog item live-blocked is not dispatchable in state queued no yes; refusing before creating its endpoint or local copy
+
+exit_status: 1
+Endpoint inventory before: @0:tmux:1108:{run-worktree}/.held-lab/wt
+@1:fm-live-external:1313:{run-worktree}/.held-lab/wt
+@2:fm-live-captain:5212:{run-worktree}/.held-lab/wt
+ after: @0:tmux:1108:{run-worktree}/.held-lab/wt
+@1:fm-live-external:1313:{run-worktree}/.held-lab/wt
+@2:fm-live-captain:5212:{run-worktree}/.held-lab/wt
+
+Observed: backlog and hold unchanged, task metadata unchanged, endpoint inventory and shell PID unchanged, committed and uncommitted work preserved.
+task:
+  id: live-blocked
+  title: Disposable held-relaunch validation
+  state: queued
+  blocked: yes
+  blocked_by: live-blocker
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: "-"
+  priority: "-"
+  created: 2026-12-02
+  closed: "-"
+  deps: "blocked-by:live-blocker"
+  links: none
+  body: ""
+help[2]:
+  - Run `tasks-axi unblock live-blocked --by <other> --file={run-worktree}/.held-lab/data/backlog.md` to clear a blocker
+  - Run `tasks-axi start live-blocked --file={run-worktree}/.held-lab/data/backlog.md` to move it to in flight
+
+Private tmux cleanup exit_status: 0
+Disposable lab removed.

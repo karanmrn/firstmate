@@ -1,0 +1,4 @@
+Tested head: 77723d7d2ef3c812a7dc0d16e0079e83c2447d6c
+Private tmux kill-server exited 0.
+Disposable lab, baseline archive, and temporary drivers removed.
+Worktree clean.
