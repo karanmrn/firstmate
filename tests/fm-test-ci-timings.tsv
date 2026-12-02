@@ -210,6 +210,7 @@ tests/fm-pr-merge.test.sh	555109
 tests/fm-pr-reviewers.test.sh	411
 tests/fm-pr-state-live-e2e.test.sh	184
 tests/fm-pr-state.test.sh	1130
+tests/fm-primary-boot.test.sh	1648
 tests/fm-prime-harness.test.sh	10000
 tests/fm-prime-herdr-live-e2e.test.sh	75
 tests/fm-procevent-extension-errors.test.sh	101509
