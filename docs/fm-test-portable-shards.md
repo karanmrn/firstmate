@@ -6,13 +6,14 @@
 
 ## Verification inputs
 
-Balance hints come from successful Ubuntu CI samples, not from local runs.
+Balance hints normally come from successful Ubuntu CI samples.
+Provisional hints can use local measurements until CI samples are available.
 The concurrent isolation proof in [fm-test-isolation-proof.md](fm-test-isolation-proof.md) establishes concurrency safety, not serial CI duration.
 Local timings are not interchangeable with CI timings: platform and machine load can affect each script differently and change their relative weights.
 
 The committed table records the median successful `duration_ms` per `tests/*.test.sh` across green main CI runs [47097184207](https://github.com/kunchenguid/firstmate/actions/runs/47097184207), [47088910373](https://github.com/kunchenguid/firstmate/actions/runs/47088910373), [47083511760](https://github.com/kunchenguid/firstmate/actions/runs/47083511760), [46952505319](https://github.com/kunchenguid/firstmate/actions/runs/46952505319), [46917905059](https://github.com/kunchenguid/firstmate/actions/runs/46917905059), [46836205214](https://github.com/kunchenguid/firstmate/actions/runs/46836205214), and [46804713521](https://github.com/kunchenguid/firstmate/actions/runs/46804713521), refreshed 2026-12-03.
 Each script contributes one successful sample per run.
-Any entry that is not one of those medians is named in the file's own header, together with the refresh it waits for.
+The file's header identifies its documented exceptions.
 Failed or cancelled scripts are ignored, so a timeout does not become a packing weight.
 The median is a packing weight, not an upper bound on future durations.
 A passing coverage guard does not establish a healthy job duration; refresh the table from uploaded timing artifacts when a member grows or the lane gains scripts.
