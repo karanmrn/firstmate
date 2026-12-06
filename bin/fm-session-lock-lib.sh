@@ -67,7 +67,7 @@ fm_omp_daemon_worker() {  # <args>
 # FM_HARNESS_RE. Used only for the stricter path evidence below, where the
 # loose regex would also match ordinary firstmate paths such as
 # bin/fm-claude-stop-autoarm.sh.
-FM_HARNESS_NAMES=(claude codex opencode grok kimi pi-signed pi omp agy)
+FM_HARNESS_NAMES=(claude codex opencode grok kimi pi-signed pi omp agy antigravity)
 
 # Print the exact harness name carried by executable path $1 - its own basename
 # or any directory component - or return 1.
@@ -1084,7 +1084,7 @@ fm_session_lock_agy_delegate() {  # <state> <lock-pid>
   recorded=$(awk -F= '$1 == "delegate_secret" { sub(/^[^=]*=/, ""); print; exit }' "$channel" 2>/dev/null)
   [ -n "$recorded" ] && [ "$recorded" = "$FM_AGY_DELEGATE_SECRET" ] || return 1
   fm_harness_pid_alive "$pid" || return 1
-  [ "$(basename -- "$FM_PROC_COMM")" = agy ] || return 1
+  case "$(basename -- "$FM_PROC_COMM")" in agy|antigravity) ;; *) return 1 ;; esac
   [ "$(fm_session_pid_identity "$pid" 2>/dev/null)" = "$identity" ]
 }
 
