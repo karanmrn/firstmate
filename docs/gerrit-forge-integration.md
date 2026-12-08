@@ -200,8 +200,8 @@ The refusal reads as reasonable only because of the name.
 "That mode's definition of done is a pull request this forge does not have" is a true statement about the string `direct-PR` and not about the stopping point it names, and section 2 is why those two came apart.
 
 The permission is not merely useless, which is worth being plain about, because an inert annotation in a brief is not inert at landing.
-`local-only`'s configured landing is a guarded fast-forward of the project's local default branch.
-On a project whose changes are supposed to reach a review server, that landing advances local `main` with content the server has never seen, and the annotation that was supposed to record "this is a Gerrit project" is the one thing in the posture that does not get consulted.
+`local-only` uses the guarded landing described by [`fm-merge-local.sh`](../bin/fm-merge-local.sh).
+On a project whose changes are supposed to reach a review server, that landing advances a local branch with content the server has never seen, and the annotation that was supposed to record "this is a Gerrit project" is the one thing in the posture that does not get consulted.
 
 ## 4. What Gerrit makes structurally impossible
 
