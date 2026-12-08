@@ -3435,9 +3435,13 @@ fm_backend_herdr_capture() {  # <target> <lines>
   case "$lines" in ''|*[!0-9]*) lines=200 ;; esac
   fetch=$(fm_backend_herdr_viewport_rows "$FM_BACKEND_HERDR_SESSION" "$FM_BACKEND_HERDR_PANE" 2>/dev/null || true)
   if [ -n "$fetch" ]; then
+    if [ "$lines" -gt "$fetch" ]; then
+      printf 'warning: Herdr capture is limited to %s viewport rows (requested %s); earlier history is unavailable\n' "$fetch" "$lines" >&2
+    fi
     [ "$fetch" -le "$lines" ] || fetch=$lines
     out=$(fm_backend_herdr_cli "$FM_BACKEND_HERDR_SESSION" pane read "$FM_BACKEND_HERDR_PANE" --source recent --lines "$fetch" 2>/dev/null) || return 1
   else
+    printf 'warning: Herdr capture is limited to the visible viewport; its row count is unavailable\n' >&2
     out=
   fi
   if [ -z "$out" ]; then
