@@ -1,0 +1,13 @@
+1..11
+ok - two approved tasks with the same tree cannot roll back a successful landing
+ok - branch advance refuses, and restoring the reported X lands exactly X
+ok - missing, malformed and ambiguous done heads refuse without moving main
+ok - a branch move inside the final Git invocation refuses without changing main or its checkout
+ok - a diverged default branch refuses without changing main or its checkout
+ok - approval and branch changes during the hold read refuse without moving main
+ok - captured metadata cannot pin a replacement task generation
+ok - ledger and teardown record the first done head without reacquiring or releasing caller locks
+ok - control-locked done recording skips only the control lock and publishes the head once
+ok - a recorded base lands exactly the accepted done head there and refuses any other checkout branch
+ok - a same-named tag does not displace the recorded base branch it lands on
+FM_TEST_COMPLETE

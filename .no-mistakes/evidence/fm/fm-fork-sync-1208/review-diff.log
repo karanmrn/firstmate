@@ -1,0 +1,29 @@
+ok - fm-review-diff falls back to recorded pr_head when pull head cannot be fetched
+ok - fm-review-diff fetches refs/pull/<n>/head when pr_head= is absent
+ok - fm-review-diff prefers freshly fetched PR head over a stale recorded pr_head=
+ok - fm-review-diff without pr= keeps the worktree-branch diff
+ok - fm-review-diff falls back to local branch with a warning when PR head is unreachable
+ok - fm-review-diff reviews the meta-recorded ship branch even when the worktree HEAD moved off it
+ok - fm-review-diff refuses a corrupt recorded ship branch instead of reviewing the wrong content
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 0s ago).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ok - fm-review-diff compares a task against its recorded base branch
+ok - fm-review-diff fetches refs/pull/<n>/head for a Forgejo /pulls/<n> pr= URL
+ok - fm-review-diff resolves a Forgejo repo literally named pulls by the last /pulls/ segment
+ok - fm-review-diff falls back to a recorded Forgejo pr_head when the pull ref cannot be fetched
+ok - fm-review-diff keeps anchoring a remote-backed project on origin without the opt-in
+ok - fm-review-diff anchors an opted-in local landing on the local default, not a frozen origin
+ok - fm-review-diff keeps an opted-in publishing mode on origin, showing everything its pull request would carry
+ok - fm-review-diff follows an opted-in local-only branch through its rebase and later landings
+ok - fm-review-diff keeps an opted-in review on origin when the local default trails it
+ok - fm-review-diff anchors opted-in diverged default branches on the one the task was planted on
+ok - fm-review-diff says why an opted-in review of a landed branch is empty
+ok - fm-review-diff reports opted-in unrelated merge bases instead of choosing one silently
+ok - fm-review-diff keeps an opted-in named base branch on origin's copy
+ok - fm-review-diff anchors an opted-in local-only base branch on the local branch it lands on
+ok - fm-review-diff anchors an opted-in local-only base on the branch, not a same-named tag
