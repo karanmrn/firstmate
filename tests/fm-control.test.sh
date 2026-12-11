@@ -484,6 +484,16 @@ test_abacusai_interrupt_settles_busy_from_pinned_screen() {
   pass "fm-control abacusai interrupt: one Escape, idle only from the pinned screen read, unknown otherwise"
 }
 
+test_abacusai_interrupt_write_failure() {
+  local dir out status_row='────────────── Example Model • /work/project'
+  dir=$(abacusai_case abacusai-write-failure 2.10.23 '● Interrupted by user' "$status_row" '❯' '────')
+  printf '#!/bin/sh\nrm -f "%s"\n' "$dir/home/state/t1.busy-gen" > "$dir/fake/on-escape"
+  chmod +x "$dir/fake/on-escape"
+  out=$(run_control "$dir" t1 interrupt) || fail "interrupt delivery failed: $out"
+  assert_contains "$out" 'screen=write-failed' 'a failed busy-state write was reported as settled'
+  assert_grep 'state=busy' "$dir/home/state/t1.busy-state" 'the failed write changed the busy record'
+}
+
 # abacusai_busy_after_read <case-dir> <event>: after the Escape, abacusai's
 # viewport is read once for the Rewind picker and then by the settle read. At
 # that settle read, which still shows the idle pane, <event> lands as a busy
@@ -775,6 +785,24 @@ test_harness_kind_capability() {
   fm_control_harness_supports_kind someagent ship \
     && fail "an unverified harness must not claim any kind"
   pass "fm-control-lib: adapter capability is per task kind, not per adapter alone"
+}
+
+test_abacusai_relaunch_preflight() {
+  local dir out rc backend
+  for backend in tmux herdr; do
+    fm_control_harness_supports_backend abacusai "$backend" || fail "abacusai should support $backend"
+  done
+  fm_control_harness_supports_backend abacusai hc >/dev/null && fail 'abacusai must refuse hc'
+  dir=$(new_case abacusai-relaunch-allowlist)
+  add_task "$dir" t1 claude
+  alive_as "$dir" claude
+  mkdir -p "$dir/home/config"
+  : > "$dir/home/config/launch-env-allowlist"
+  out=$(run_control "$dir" t1 relaunch --harness abacusai --note x); rc=$?
+  expect_code 1 "$rc" "abacusai with an allowlist must refuse: $out"
+  assert_contains "$out" 'launch-env-allowlist' 'the refusal did not identify the allowlist'
+  [ -z "$(literals "$dir")$(keys_sent "$dir")" ] || fail 'the refused relaunch stopped the worker'
+  [ "$(cat "$dir/fake/command")" = claude ] || fail 'the refused relaunch changed the running worker'
 }
 
 test_orca_refuses_an_escape_harness_interrupt() {
@@ -1533,6 +1561,7 @@ test_interrupt_sends_each_harness_verified_key
 test_prime_control_table
 test_devin_interrupt_invalidates_busy
 test_abacusai_interrupt_settles_busy_from_pinned_screen
+test_abacusai_interrupt_write_failure
 test_abacusai_interrupt_keeps_newer_and_idle_records
 test_devin_idle_interrupt_sends_one_press
 test_devin_exit_after_turn_ended_types_quit_once
@@ -1546,6 +1575,7 @@ test_claude_session_resume_needs_a_recorded_transcript_backed_session
 test_prefixed_recorded_harness_reaches_each_control_verb
 test_backend_key_capability_matrix
 test_harness_kind_capability
+test_abacusai_relaunch_preflight
 test_orca_refuses_an_escape_harness_interrupt
 test_unverified_state_backends_refuse_stop_verbs
 test_commandcode_relaunch_off_tmux_and_herdr_refuses_before_stopping

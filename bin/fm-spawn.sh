@@ -3456,10 +3456,6 @@ fi
 # with config/launch-env-allowlist is refused as well: that file starts every
 # launch under `env -i`, which is not verified safe for the abacusai login, so
 # as a precaution this adapter never runs there.
-if [ "$HARNESS" = abacusai ] && [ "$BACKEND" != tmux ] && [ "$BACKEND" != herdr ]; then
-  echo "error: abacusai is verified on the tmux and herdr backends only; backend=$BACKEND is unsupported. Select backend tmux or herdr." >&2
-  exit 1
-fi
 if [ "$HARNESS" = abacusai ] && [ "$LAUNCH_ENV_ENABLED" = 1 ]; then
   echo "error: abacusai cannot launch under config/launch-env-allowlist: that file starts the worker under env -i, which is not verified safe for the abacusai login (the CLI has set its saved login aside as unreadable before). Remove that file or select another harness." >&2
   exit 1

@@ -215,6 +215,7 @@ DATA="${FM_DATA_OVERRIDE:-$FM_HOME/data}"
 . "$SCRIPT_DIR/fm-exclude-tools-lib.sh"
 # shellcheck source=bin/fm-abacusai-lib.sh
 . "$SCRIPT_DIR/fm-abacusai-lib.sh"
+. "$SCRIPT_DIR/fm-config-inherit-lib.sh"
 
 POLL=${FM_CONTROL_POLL:-0.5}
 SETTLE_WAIT=${FM_CONTROL_SETTLE_WAIT:-5}
@@ -639,6 +640,10 @@ settle_abacusai_interrupt() {  # <gen> <seq> <prior-state>
   fi
   if [ "$rc" = 3 ]; then
     printf 'superseded'
+    return 0
+  fi
+  if [ "$rc" != 0 ]; then
+    printf 'write-failed'
     return 0
   fi
   printf '%s' "$verdict"
@@ -1127,6 +1132,11 @@ resolve_relaunch_profile() {
     || die "'$TARGET_HARNESS' is not verified to run a $KIND task, so relaunching $ID onto it would stop the running agent for a launch that must be refused; choose an adapter verified for this kind"
   backend_reason=$(fm_control_harness_supports_backend "$TARGET_HARNESS" "$BACKEND") \
     || die "$backend_reason, so relaunching $ID onto it would stop the running agent for a launch that must be refused; choose an adapter verified for the $BACKEND backend"
+  if [ "$TARGET_HARNESS" = abacusai ]; then
+    local launch_env_present
+    launch_env_present=$(fm_config_source_present "${FM_CONFIG_OVERRIDE:-$FM_HOME/config}/launch-env-allowlist") || return 1
+    [ "$launch_env_present" = 0 ] || die 'abacusai cannot launch under config/launch-env-allowlist; refusing before the current worker stops'
+  fi
   # A model or effort chosen for the previous harness does not transfer to a
   # different one, so an explicit harness change resets both axes unless the
   # caller names them too.

@@ -138,6 +138,11 @@ fm_control_harness_supports_kind() {  # <harness> <kind>
 fm_control_harness_supports_backend() {  # <harness> <backend>
   local harness=${1-} backend=${2-}
   case "$harness" in
+    abacusai)
+      [ "$backend" = tmux ] || [ "$backend" = herdr ] && return 0
+      printf "abacusai is verified on the tmux and herdr backends only; backend=%s is unsupported" "$backend"
+      return 1
+      ;;
     prime)
       [ "$backend" = herdr ] && return 0
       printf "prime is verified on the herdr backend only; backend '%s' is unverified for Prime" "$backend"
