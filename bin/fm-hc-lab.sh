@@ -135,6 +135,10 @@ fm_hclab_live_path() { # <session>
   printf '%s/fleet-live.txt' "$(fm_hclab_session_dir "$1")"
 }
 
+fm_hclab_live_snapshot_path() { # <session>
+  printf '%s/fleet-live-snapshots' "$(fm_hclab_session_dir "$1")"
+}
+
 fm_hclab_lab_ids_path() { # <session>
   printf '%s/lab-ids.txt' "$(fm_hclab_session_dir "$1")"
 }
@@ -283,6 +287,18 @@ fm_hclab_core_rewrites() ( # <session> <before> <after> <live-file>
   done <<< "$paths"
 )
 
+fm_hclab_live_records_preserved() ( # <session> <live-file>
+  local name=$1 live_file=$2 line path index=0 snapshots
+  snapshots=$(fm_hclab_live_snapshot_path "$name")
+  [ -d "$snapshots" ] || return 1
+  while IFS= read -r line; do
+    path=${line#* }/terminals.json
+    index=$((index + 1))
+    [ -f "$snapshots/$index" ] && [ -f "$path" ] || return 1
+    jq -se 'def preserved($old): if ($old | type) == "object" then type == "object" and all($old | keys[]; . as $key | has($key) and (.[$key] | preserved($old[$key]))) else . == $old end; length == 2 and (.[0] as $old | .[1] | preserved($old))' "$snapshots/$index" "$path" >/dev/null || return 1
+  done < "$live_file"
+)
+
 fm_hclab_check_tripwire() { # <session>
   local name=$1 tripwire roots_file live_file before after gone
   tripwire=$(fm_hclab_tripwire_path "$name")
@@ -315,6 +331,10 @@ fm_hclab_check_tripwire() { # <session>
     printf '%s\n' "$gone" >&2
     return 1
   }
+  fm_hclab_live_records_preserved "$name" "$live_file" || {
+    fm_hclab_error "FLEET-STATE TRIPWIRE FAILED: live terminal records changed during lab work"
+    return 1
+  }
   [ "$before" = "$after" ] || fm_hclab_core_rewrites "$name" "$before" "$after" "$live_file" || {
     fm_hclab_error "FLEET-STATE TRIPWIRE FAILED: real herdr-core state changed during lab work"
     fm_hclab_error "before: $(printf '%s' "$before" | wc -l | tr -d ' ') files; after: $(printf '%s' "$after" | wc -l | tr -d ' ') files"
@@ -344,6 +364,17 @@ fm_hclab_provision() { # <session>
     fm_hclab_error "could not record the live real sessions"
     return 1
   }
+  local line index=0 snapshots
+  snapshots=$(fm_hclab_live_snapshot_path "$name")
+  mkdir "$snapshots" || return 1
+  while IFS= read -r line; do
+    index=$((index + 1))
+    if ! jq -e . "${line#* }/terminals.json" > "$snapshots/$index"; then
+      rm -rf "$dir"
+      fm_hclab_error "could not record live terminal state"
+      return 1
+    fi
+  done < "$(fm_hclab_live_path "$name")"
   fm_hclab_fleet_state_recorded "$(fm_hclab_roots_path "$name")" "$(fm_hclab_live_path "$name")" > "$(fm_hclab_tripwire_path "$name")" || {
     rm -rf "$dir"
     fm_hclab_error "could not record the fleet-state tripwire"

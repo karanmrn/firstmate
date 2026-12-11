@@ -590,17 +590,12 @@ interrupt_cancel_claim() {
 # closed by the agent's own Stop) is kept unless the screen shows a running
 # turn or a prompt. The write carries --if-seq <seq>, so a hook that advanced
 # the record after the Escape, even between this read and the write, keeps
-# its newer event. When that newer event is busy and the screen had read idle,
-# the close is retried once: the fresh seq is read first, the screen is read
-# again against it, and idle is written with --if-seq <fresh seq> only when
-# that second read is still idle, so a turn that started (a queued prompt's
-# UserPromptSubmit, or a PostToolUse from work that kept running) keeps its
-# busy record, and so does any event that lands after the fresh seq. A newer
-# non-busy event always wins. Prints the outcome: idle, working,
+# its newer event. A newer event always wins because the screen cannot
+# establish which turn produced it. Prints the outcome: idle, working,
 # prompt, unknown, unverified-version, or superseded, with ` record=kept` when
 # nothing was written for an already-idle record.
 settle_abacusai_interrupt() {  # <gen> <seq> <prior-state>
-  local gen=$1 seq=$2 prior=${3:-} version verdict=unknown elapsed=0 screen state=unknown rc=0 rec
+  local gen=$1 seq=$2 prior=${3:-} version verdict=unknown elapsed=0 screen state=unknown rc=0
   local -a if_seq=()
   # shellcheck source=bin/fm-composer-lib.sh
   declare -F fm_busy_lines_match >/dev/null 2>&1 || . "$SCRIPT_DIR/fm-composer-lib.sh"
@@ -625,19 +620,6 @@ settle_abacusai_interrupt() {  # <gen> <seq> <prior-state>
   case "$seq" in ''|*[!0-9]*) ;; *) if_seq=(--if-seq "$seq") ;; esac
   "$SCRIPT_DIR/fm-busy-event.sh" apply "$STATE" "$ID" "$state" \
     --gen "$gen" --source abacusai-screen --event interrupt ${if_seq[@]+"${if_seq[@]}"} >/dev/null 2>&1 || rc=$?
-  if [ "$rc" = 3 ] && [ "$state" = idle ]; then
-    rec=$(fm_busy_record_read "$STATE" "$ID" 2>/dev/null) || rec=
-    case "$rec" in
-      'busy '*)
-        screen=$(fm_backend_visible_capture "$BACKEND" "$T" "$LABEL" 2>/dev/null) || screen=
-        if [ "$(fm_abacusai_interrupt_screen_verdict "$screen")" = idle ]; then
-          rc=0
-          "$SCRIPT_DIR/fm-busy-event.sh" apply "$STATE" "$ID" idle \
-            --gen "$gen" --source abacusai-screen --event interrupt --if-seq "${rec##* }" >/dev/null 2>&1 || rc=$?
-        fi
-        ;;
-    esac
-  fi
   if [ "$rc" = 3 ]; then
     printf 'superseded'
     return 0

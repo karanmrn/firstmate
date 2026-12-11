@@ -171,6 +171,16 @@ bash "$LAB" teardown fm-hclab-quiet || fail "a live session's own terminals.json
 [ ! -e "$FM_HC_LAB_DIR/fm-hclab-quiet" ] || fail 'passing teardown retained session'
 rm "$STATE/live/terminals.tmp"
 
+printf '{"t1":{"scope":"real"},"t2":{"scope":"other"}}\n' > "$STATE/live/terminals.json"
+bash "$LAB" provision fm-hclab-record-delete
+printf '{"t1":{"scope":"real"}}\n' > "$STATE/live/terminals.json"
+trips fm-hclab-record-delete
+printf '{"t1":{"scope":"real"},"t2":{"scope":"other"}}\n' > "$STATE/live/terminals.json"
+bash "$LAB" provision fm-hclab-record-change
+printf '{"t1":{"scope":"changed"},"t2":{"scope":"other"}}\n' > "$STATE/live/terminals.json"
+trips fm-hclab-record-change
+printf '{}\n' > "$STATE/live/terminals.json"
+
 # A lab write into a live session's terminals.json names the lab, so it trips.
 for mark in dir socket scope; do
   bash "$LAB" provision "fm-hclab-w$mark"
