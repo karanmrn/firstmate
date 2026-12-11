@@ -290,6 +290,7 @@ fm_hclab_core_rewrites() ( # <session> <before> <after> <live-file>
 fm_hclab_live_records_preserved() ( # <session> <live-file>
   local name=$1 live_file=$2 line path index=0 snapshots
   snapshots=$(fm_hclab_live_snapshot_path "$name")
+  [ -s "$live_file" ] || return 0
   [ -d "$snapshots" ] || return 1
   while IFS= read -r line; do
     path=${line#* }/terminals.json

@@ -87,6 +87,10 @@ refuse 'could not record the fleet-state tripwire' env FAIL_READ=find bash "$LAB
 [ ! -e "$FM_HC_LAB_DIR/fm-hclab-incomplete" ] || fail 'incomplete provision retained'
 bash "$LAB" teardown fm-hclab-good
 [ ! -e "$FM_HC_LAB_DIR/fm-hclab-good" ] || fail 'successful teardown retained session'
+bash "$LAB" provision fm-hclab-legacy-empty
+rm -r "$FM_HC_LAB_DIR/fm-hclab-legacy-empty/fleet-live-snapshots"
+bash "$LAB" teardown fm-hclab-legacy-empty || fail 'empty legacy live record refused teardown'
+[ ! -e "$FM_HC_LAB_DIR/fm-hclab-legacy-empty" ] || fail 'legacy teardown retained session'
 printf 'ok - private roots, exclusive sessions, and fail-closed tripwire\n'
 
 # A real core holds an exclusive flock on its session's core.lock while live.
@@ -155,6 +159,10 @@ printf '{}\n' > "$STATE/stopped/terminals.json"
 hold core lock "$STATE/live"
 printf '{}\n' > "$STATE/live/terminals.json"
 printf '{}\n' > "$STATE/live/core.json"
+
+bash "$LAB" provision fm-hclab-legacy-live
+rm -r "$FM_HC_LAB_DIR/fm-hclab-legacy-live/fleet-live-snapshots"
+trips fm-hclab-legacy-live
 
 lab_terminal() { # <session> <scope>: the lab core's own record of one terminal
   mkdir -p "$FM_HC_LAB_DIR/$1/env/xdg-state/herdr-core/$1"
