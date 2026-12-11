@@ -276,6 +276,120 @@ test_missing_jq_stdin_transport_fails_open() {
   pass "missing jq for stdin transport fails open rather than denying every tool call"
 }
 
+
+# A fake jq that records each call and then defers to the real one, so a test
+# can prove which payloads the raw fast path decides without starting jq.
+make_recording_jq() {  # <dir> <marker>
+  local dir=$1 marker=$2 real_jq
+  real_jq=$(command -v jq) || fail "test needs jq to wrap"
+  mkdir -p "$dir"
+  cat > "$dir/jq" <<EOF
+#!/usr/bin/env bash
+printf 'called\n' >> "$marker"
+exec "$real_jq" "\$@"
+EOF
+  chmod +x "$dir/jq"
+}
+
+stdin_rc() {  # <path-prefix> <payload>
+  local rc=0
+  printf '%s' "$2" \
+    | env PATH="${1:+$1:}$PATH" FM_ROOT_OVERRIDE="$PRIMARY" FM_HOME="$PRIMARY" FM_STATE_OVERRIDE="$STATE" \
+      "$CHECK" --claude > "$OUT" 2> "$ERR" || rc=$?
+  printf '%s' "$rc"
+}
+
+test_raw_fast_path_skips_jq_without_changing_decisions() {
+  local fakebin="$TMP_ROOT/recording-jq" marker="$TMP_ROOT/jq-calls" payload
+  make_recording_jq "$fakebin" "$marker"
+  for payload in \
+    '{"tool_name":"Bash","tool_input":{"command":"git status && ls -la"}}' \
+    '{"tool_name":"Read","tool_input":{"file_path":"/home/x/README.md"}}' \
+    '{"toolName":"run_terminal_command","toolInput":{"command":"ls"}}'; do
+    rm -f "$marker"
+    [ "$(stdin_rc "$fakebin" "$payload")" = 0 ] || fail "stem-free payload must allow: $payload"
+    [ ! -e "$marker" ] || fail "stem-free payload still started jq: $payload"
+  done
+  # Each of these spells a stem only through bytes normalization drops, a case
+  # change, or a \u escape, so the fast path must hand it to jq and still deny.
+  for payload in \
+    '{"tool_name":"AGENT"}' \
+    '{"tool_name":"Send_Message"}' \
+    '{"tool_name":"Ag\tent"}' \
+    '{"tool_name":"Ag\\ent"}' \
+    '{"tool_name":"Ag\"ent"}' \
+    '{"tool_name":"Agent"}' \
+    '{"toolName":"spawn.x"}' \
+    '{"tool_name":"\u0054ask"}' \
+    '{"tool_name":"\u0041\u0067\u0065\u006e\u0074"}'; do
+    rm -f "$marker"
+    [ "$(stdin_rc "$fakebin" "$payload")" = 2 ] || fail "delegation-shaped payload must still deny: $payload"
+    [ -e "$marker" ] || fail "delegation-shaped payload skipped jq: $payload"
+  done
+  # A stem elsewhere in the payload reaches jq but the tool name still decides.
+  payload='{"tool_name":"Bash","tool_input":{"command":"bin/fm-spawn.sh agent task"}}'
+  rm -f "$marker"
+  [ "$(stdin_rc "$fakebin" "$payload")" = 0 ] || fail "a stem outside the tool name must not deny"
+  [ -e "$marker" ] || fail "a stem anywhere in the payload must reach jq"
+  pass "the raw stdin fast path allows stem-free payloads without jq and leaves every decision unchanged"
+}
+
+# Build a single-line payload of exactly <bytes> bytes from ASCII prefix and
+# suffix around stem-free padding, so the raw-scan size bound is tested exactly.
+sized_payload() {  # <bytes> <prefix> <suffix>
+  local pad=$(( $1 - ${#2} - ${#3} )) fill
+  printf -v fill '%*s' "$pad" ''
+  printf '%s%s%s' "$2" "${fill// /x}" "$3"
+}
+
+test_raw_fast_path_size_bound() {
+  local fakebin="$TMP_ROOT/recording-jq" marker="$TMP_ROOT/jq-calls" size payload
+  local bash_pre='{"tool_name":"Bash","tool_input":{"command":"' agent_pre='{"tool_name":"Agent","tool_input":{"prompt":"' post='"}}'
+  make_recording_jq "$fakebin" "$marker"
+  payload=$(sized_payload 65536 "$bash_pre" "$post")
+  [ "${#payload}" -eq 65536 ] || fail "fixture payload must be exactly 65536 bytes, got ${#payload}"
+  rm -f "$marker"
+  [ "$(stdin_rc "$fakebin" "$payload")" = 0 ] || fail "a stem-free payload at the 64 KiB bound must allow"
+  [ ! -e "$marker" ] || fail "a stem-free payload at the 64 KiB bound must not start jq"
+  for size in 65537 65538 262144; do
+    payload=$(sized_payload "$size" "$bash_pre" "$post")
+    rm -f "$marker"
+    [ "$(stdin_rc "$fakebin" "$payload")" = 0 ] || fail "a stem-free $size-byte payload must still allow"
+    [ -e "$marker" ] || fail "a $size-byte payload over the 64 KiB bound must reach jq"
+    payload=$(sized_payload "$size" "$agent_pre" "$post")
+    rm -f "$marker"
+    [ "$(stdin_rc "$fakebin" "$payload")" = 2 ] || fail "a delegation-shaped $size-byte payload must still deny"
+    [ -e "$marker" ] || fail "a delegation-shaped $size-byte payload must reach jq"
+  done
+  pass "payloads over 64 KiB skip the raw scan for jq and keep every decision unchanged"
+}
+
+test_named_outcomes_on_both_transports() {
+  local name expected rc payload
+  while IFS='|' read -r expected name; do
+    rc=0
+    run_tool "$name" || rc=$?
+    [ "$rc" = "$expected" ] || fail "--tool '$name' returned $rc, expected $expected"
+    payload=$(jq -cn --arg name "$name" '{tool_name:$name,tool_input:{command:"ls"}}')
+    rc=$(stdin_rc "" "$payload")
+    [ "$rc" = "$expected" ] || fail "stdin '$name' returned $rc, expected $expected"
+  done <<'CASES'
+2|AGENT
+2|spawn-worker
+2|Delegate Task
+2|TaskCreateAgent
+2|Send_Message
+0|TaskOutput
+0|TaskStop
+0|CronList
+0|TaskCreate
+0|BashOutput
+0|mcp__acme__spawn_agent
+0|Read
+CASES
+  pass "specified delegation and observation names have the expected outcomes on both transports"
+}
+
 test_guard_denies_every_currently_known_delegation_tool
 test_guard_denies_hypothetical_future_tools
 test_guard_allows_ordinary_and_observe_only_tools
@@ -289,3 +403,6 @@ test_secondmate_home_is_in_scope
 test_stdin_transports_and_output_shapes
 test_malformed_transport_fails_open
 test_missing_jq_stdin_transport_fails_open
+test_raw_fast_path_skips_jq_without_changing_decisions
+test_raw_fast_path_size_bound
+test_named_outcomes_on_both_transports

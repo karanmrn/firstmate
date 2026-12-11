@@ -36,7 +36,7 @@ mkdir -p "$PARENT/data" "$PARENT/state" "$PARENT/config" "$PARENT/projects" "$RE
 cleanup() {
   local worker_pid=''
   touch "$TMP_ROOT/provision.release" "$TMP_ROOT/seed.release" "$TMP_ROOT/handoff.release" \
-    "$TMP_ROOT/inherit.release" "$TMP_ROOT/launch.release" "$TMP_ROOT/race-clone.release" 2>/dev/null || true
+    "$TMP_ROOT/inherit.release" "$TMP_ROOT/launch.release" "$TMP_ROOT/race-clone.release" "$TMP_ROOT/send.release" 2>/dev/null || true
   # A watcher leg cut short by a failed assertion is still polling the root.
   if [ -n "${watch_pid:-}" ]; then
     kill "$watch_pid" 2>/dev/null || true
@@ -138,8 +138,28 @@ printf 'primary harness defaults\n' > "$PARENT/config/crew-harness"
 
 cat > "$FAKEBIN/fake-ssh" <<'SH'
 #!/usr/bin/env bash
-count=$(cat "$FM_FAKE_SSH_COUNT" 2>/dev/null || echo 0)
-printf '%s\n' "$((count + 1))" > "$FM_FAKE_SSH_COUNT"
+# The encoded remote argv is the last argument. Decoding it before the
+# transport checks below counts even a malformed call.
+command_fields=$(perl -MMIME::Base64=decode_base64 -e '
+  my $data=decode_base64($ARGV[0]);
+  my @args=split(/\0/, $data);
+  print join("\t", map { defined $_ ? $_ : "" } @args[0..2]);
+' "${!#}")
+IFS=$'\t' read -r command_name _command_action command_rel <<EOF
+$command_fields
+EOF
+# The remote reply source keeps reading through this transport in the
+# background on its own schedule. Its reads get their own counter, so a counted
+# window holds only the calls the command under test made.
+count_file=$FM_FAKE_SSH_COUNT
+[ "$command_name" != fm-remote-delta-read.sh ] || count_file=$FM_FAKE_SSH_COUNT.reply-source
+count=$(cat "$count_file" 2>/dev/null || echo 0)
+printf '%s\n' "$((count + 1))" > "$count_file"
+if [ "${FM_FAKE_SEND_BLOCK:-0}" = 1 ] && [ "$command_name" = fm-remote-secondmate-control.sh ] && [ "$_command_action" = send-stdin ]; then
+  touch "$FM_FAKE_SEND_ENTERED"
+  while [ ! -f "$FM_FAKE_SEND_RELEASE" ]; do sleep 0.02; done
+fi
+[ "${FM_FAKE_SOURCE_PROBE:-0}" != 1 ] || [ "$command_name" != fm-remote-delta-read.sh ] || touch "$FM_FAKE_SOURCE_ENTERED"
 while [ "$#" -gt 0 ]; do
   case "$1" in -o) shift 2 ;; --) shift; break ;; *) exit 90 ;; esac
 done
@@ -149,15 +169,6 @@ shift 2
 [ "$host" = remote-mac ] || exit 91
 [ "$entry" = fm-remote-entrypoint.sh ] || exit 92
 cd "$FM_FAKE_REMOTE_CWD" || exit 93
-argv_b64=$4
-command_fields=$(perl -MMIME::Base64=decode_base64 -e '
-  my $data=decode_base64($ARGV[0]);
-  my @args=split(/\0/, $data);
-  print join("\t", map { defined $_ ? $_ : "" } @args[0..2]);
-' "$argv_b64")
-IFS=$'\t' read -r command_name _command_action command_rel <<EOF
-$command_fields
-EOF
 case "${FM_FAKE_SSH_MODE:-normal}:$command_name:$command_rel" in
   inherit-partial:fm-remote-inherit.sh:config/crew-harness) exit 255 ;;
   inherit-block:fm-remote-inherit.sh:data/captain-shared.md)
@@ -1055,11 +1066,23 @@ pass "remote spawn serializes inheritance through launch publication"
 # delta is ingested.
 ssh_before_send=$(cat "$SSH_COUNT")
 records_before_send=$(find "$PARENT_ROUTE_INBOX" -maxdepth 1 -name '*.msg' 2>/dev/null | wc -l | tr -d ' ')
-set +e
-FM_FAKE_SSH_MODE=ambiguous remote_env "$ROOT/bin/fm-send.sh" fm-ios \
-  'report the build result' > "$TMP_ROOT/send.out" 2> "$TMP_ROOT/send.err"
-send_rc=$?
-set -e
+FM_FAKE_SEND_ENTERED="$TMP_ROOT/send.entered" FM_FAKE_SEND_RELEASE="$TMP_ROOT/send.release" \
+  FM_FAKE_SEND_BLOCK=1 FM_FAKE_SSH_MODE=ambiguous remote_env "$ROOT/bin/fm-send.sh" fm-ios \
+  'report the build result' > "$TMP_ROOT/send.out" 2> "$TMP_ROOT/send.err" &
+send_pid=$!
+i=0
+while [ ! -f "$TMP_ROOT/send.entered" ] && [ "$i" -lt 300 ]; do
+  kill -0 "$send_pid" 2>/dev/null || fail 'remote send exited before reaching transport'
+  sleep 0.1
+  i=$((i + 1))
+done
+[ -f "$TMP_ROOT/send.entered" ] || fail 'remote send did not reach transport'
+FM_FAKE_SOURCE_PROBE=1 FM_FAKE_SOURCE_ENTERED="$TMP_ROOT/source.entered" FM_FAKE_SSH_MODE=unreachable \
+  remote_env "$ROOT/bin/fm-procevent-remote-reply.sh" source ios > /dev/null 2>&1 || true
+[ -f "$TMP_ROOT/source.entered" ] || fail 'the real reply source did not read during remote send'
+touch "$TMP_ROOT/send.release"
+send_rc=0
+wait "$send_pid" || send_rc=$?
 [ "$send_rc" -ne 0 ] || fail "ambiguous remote send claimed definite delivery"
 assert_grep 'Only the correlation-reusing resend below is idempotent' "$TMP_ROOT/send.err" "ambiguous remote send did not state the correlation-preserving resend boundary"
 assert_no_grep 'do not resend' "$TMP_ROOT/send.err" "ambiguous remote send kept the deleted do-not-resend trap"
