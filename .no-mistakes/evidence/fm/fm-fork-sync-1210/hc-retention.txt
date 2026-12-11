@@ -1,0 +1,49 @@
+lab core session fm-hclab-retain-73474-1375 ready (server pid 73539)
+Before restart:
+{
+  "address": "t1",
+  "keep": false,
+  "state": "live",
+  "cwd": "{run-worktree}/.validation-lab/primary",
+  "labels": {
+    "firstmate.home": "firstmate-cdb7655d",
+    "firstmate.task": "fm-normal",
+    "herdr.space": "fm-firstmate-cdb7655d",
+    "herdr.tab": "firstmate-cdb7655d-fm-normal"
+  }
+}
+{
+  "address": "t2",
+  "keep": true,
+  "state": "live",
+  "cwd": "{run-worktree}/.validation-lab/primary",
+  "labels": {
+    "firstmate.home": "firstmate-cdb7655d",
+    "firstmate.task": "fm-kept",
+    "herdr.space": "fm-firstmate-cdb7655d",
+    "herdr.tab": "firstmate-cdb7655d-fm-kept"
+  }
+}
+{"stopped":true}
+After restart:
+{
+  "address": "t2",
+  "keep": true,
+  "state": "live",
+  "cwd": "{run-worktree}/.validation-lab/primary",
+  "labels": {
+    "firstmate.home": "firstmate-cdb7655d",
+    "firstmate.task": "fm-kept",
+    "herdr.space": "fm-firstmate-cdb7655d",
+    "herdr.tab": "firstmate-cdb7655d-fm-kept"
+  }
+}
+{
+  "address": "t1",
+  "keep": false,
+  "state": "finished",
+  "cwd": "{run-worktree}/.validation-lab/primary"
+}
+Kept terminal after Firstmate close:
+{"error":{"hint":"see `hc ls --all`","kind":"not_found","message":"no terminal \"t2\""}}
+get_exit=3
