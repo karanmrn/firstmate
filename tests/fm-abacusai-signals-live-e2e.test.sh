@@ -146,6 +146,7 @@ exit 0
 SH
   chmod +x "$fakebin/treehouse"
   printf 'herdr\n' > "$H/config/backend"
+  # shellcheck disable=SC2031 # This assignment does not depend on the fixture's subshell.
   export HERDR_SESSION="$LAB_SESSION"
   VERSION="$VERSION $("$LAB/bin/herdr" --version)"
 fi
