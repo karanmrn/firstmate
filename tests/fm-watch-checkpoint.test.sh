@@ -25,6 +25,8 @@ copy_checkpoint() {  # <bin-dir>
   cp "$CHECKPOINT" "$1/fm-watch-checkpoint.sh"
   cp "$ROOT/bin/fm-supervision-engine-lib.sh" "$1/fm-supervision-engine-lib.sh"
   cp "$ROOT/bin/fm-session-lock-lib.sh" "$1/fm-session-lock-lib.sh"
+  cp "$ROOT/bin/fm-omp-process-lib.sh" "$1/fm-omp-process-lib.sh"
+  cp "$ROOT/bin/fm-agy-process-lib.sh" "$1/fm-agy-process-lib.sh"
   cp "$ROOT/bin/fm-cursor-lib.sh" "$1/fm-cursor-lib.sh"
 }
 
