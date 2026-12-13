@@ -1,0 +1,15 @@
+$ dispatch with shared quota and declared accounts
+exit=0
+dispatch-resolve:
+  status: clear
+  model: -   latency_ms: 13   tokens: -/-
+  rule: rule_1 (A simple repair)   confidence: 0.99
+  probabilities: rule_1=0.99 default=0.01
+  note: rule matched
+  candidate: codex:gpt-5  provider=codex  -> eligible (quota ranking off: home declares a single shared quota)
+  profile: --harness 'codex' --model 'gpt-5'
+
+$ dispatch with malformed account list
+exit=2
+error: config/codex-accounts must hold one account per line, each 'ordinary' or an absolute path, with no blank lines or control characters: {run-worktree}/.test-live-home/config/codex-accounts
+error: declared account list refused (see above)

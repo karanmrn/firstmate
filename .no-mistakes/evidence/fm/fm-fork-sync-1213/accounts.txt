@@ -1,0 +1,6 @@
+codex-account-quota:
+  row: {run-worktree}/.test-live-home/accounts/one  root={run-worktree}/.test-live-home/accounts/one  uncertainty: quota unknown (unavailable: Codex profile credentials missing)
+  row: {run-worktree}/.test-live-home/accounts/one  root={run-worktree}/.test-live-home/accounts/one  uncertainty: no applicable quota scope
+  row: {run-worktree}/.test-live-home/accounts/two  root={run-worktree}/.test-live-home/accounts/two  uncertainty: quota unknown (unavailable: Codex profile credentials missing)
+  row: {run-worktree}/.test-live-home/accounts/two  root={run-worktree}/.test-live-home/accounts/two  uncertainty: no applicable quota scope
+quota command exit: 0
