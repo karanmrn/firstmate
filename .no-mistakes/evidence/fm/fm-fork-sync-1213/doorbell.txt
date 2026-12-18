@@ -1,0 +1,3 @@
+Default: exit=0, wake token=False, expected=False
+Opted in: exit=0, wake token=True, expected=True
+Override off: exit=0, wake token=False, expected=False
