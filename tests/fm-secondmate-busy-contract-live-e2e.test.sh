@@ -7,8 +7,9 @@
 # against a private tmux server.
 #
 # The pane command during spawn is a sleeper, so the launch brief is never
-# delivered to a model and no key is sent. After the record exists, each
-# installed harness that the spawn arms (claude, opencode, pi, omp) is
+# delivered to a model. The OpenCode 2 sleeper reports a synthetic start event
+# after checking the original spawn record so its delivery gate can finish.
+# After the record exists, each installed harness that the spawn arms (claude, opencode, pi, omp) is
 # started for real, with no prompt, long enough to prove that process stays
 # up beside the wiring the spawn just wrote. Grok and codex are the
 # disconfirming launches: they stay unarmed and gain no parent turn-end.
@@ -65,8 +66,8 @@ SH
   chmod +x "$dir/tmux"
 }
 
-install_sleeper() {  # <dir> <name> <real-bin>
-  local dir=$1 name=$2 real=$3
+install_sleeper() {  # <dir> <name> <real-bin> <state-dir> <id> <major>
+  local dir=$1 name=$2 real=$3 state=$4 id=$5 major=$6
   mkdir -p "$dir"
   cat > "$dir/$name" <<SH
 #!/usr/bin/env bash
@@ -76,6 +77,11 @@ install_sleeper() {  # <dir> <name> <real-bin>
 case "\${1:-}" in
   --help|--version|-v|-V) exec $(printf '%q' "$real") "\$@" ;;
 esac
+if [ $(printf '%q' "$name") = opencode ] && [ $(printf '%q' "$major") -ge 2 ]; then
+  . $(printf '%q' "$ROOT/bin/fm-busy-lib.sh")
+  fm_busy_record_read $(printf '%q' "$state") $(printf '%q' "$id") > $(printf '%q' "$dir/seed-record")
+  $(printf '%q' "$ROOT/bin/fm-busy-event.sh") apply $(printf '%q' "$state") $(printf '%q' "$id") busy --current-gen --source opencode-plugin --event session-execution-started || exit 1
+fi
 printf 'working\n'
 exec sleep 300
 SH
@@ -164,7 +170,7 @@ real_harness_stays_up() {  # <harness> <version> <case> <id> <bin>
 }
 
 check_harness() {  # <harness>
-  local harness=$1 bin version id case_dir state out armed=0
+  local harness=$1 bin version id case_dir state out seed_state seed_source armed=0 major=1 expected_source=fm-spawn
   if ! bin=$(resolve_bin "$harness"); then
     SKIPPED="$SKIPPED $harness"
     note "skip: $harness is not installed on this machine, so its secondmate busy contract is unverified here"
@@ -174,7 +180,11 @@ check_harness() {  # <harness>
   [ -n "$version" ] || version=unknown
   id="sm-$harness"
   case_dir="$LAB/$harness"
-  install_sleeper "$case_dir/sleeper" "$harness" "$bin"
+  if [ "$harness" = opencode ]; then
+    major=$(printf '%s\n' "$version" | sed -nE 's/^[^0-9]*([0-9]+)\..*/\1/p')
+    [ -n "$major" ] || major=1
+  fi
+  install_sleeper "$case_dir/sleeper" "$harness" "$bin" "$case_dir/primary/state" "$id" "$major"
   install_tmux_shim "$case_dir/shim"
   out=$(spawn_mate "$case_dir" "$id" "$harness" "$case_dir/sleeper" "$case_dir/shim" 2>&1) \
     || fail "$harness $version: secondmate spawn failed: $out"
@@ -184,8 +194,13 @@ check_harness() {  # <harness>
   esac
   if [ "$armed" -eq 1 ]; then
     [ -f "$state/$id.busy-state" ] || fail "$harness $version: real tmux secondmate spawn did not arm the busy contract"
+    if [ "$harness" = opencode ] && [ "$major" -ge 2 ]; then
+      read -r seed_state seed_source _ < "$case_dir/sleeper/seed-record"
+      [ "$seed_state $seed_source" = 'busy fm-spawn' ] || fail "$harness $version: spawn did not seed the busy record"
+      expected_source=opencode-plugin
+    fi
     out=$(fm_busy_classify tmux "firstmate:fm-$id" "$harness" "$id" "$state" 'working on the charter')
-    [ "$out" = "busy fm-spawn" ] || fail "$harness $version: a mid-turn tail classified '$out', not busy fm-spawn"
+    [ "$out" = "busy $expected_source" ] || fail "$harness $version: a mid-turn tail classified '$out', not busy $expected_source"
     [ ! -e "$state/$id.turn-ended" ] || fail "$harness $version: spawn touched the parent's turn-ended marker"
     real_harness_stays_up "$harness" "$version" "$case_dir" "$id" "$bin"
     pass "$harness $version: a tmux secondmate spawn arms a busy verdict the active-turn gate can see"
