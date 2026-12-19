@@ -45,8 +45,11 @@ native_args=$(ps -o args= -p "$process_pid")
 native_name=$(ps -o comm= -p "$process_pid")
 [ "$native_name" != hermes ] || fail 'identity fixture failed to separate name and module argv'
 if [ -r "/proc/$process_pid/cmdline" ]; then
-  [ "$(fm_agent_process_classify unrelated unrelated '' "$process_pid")" = agent ] || fail 'NUL argv identity lost when names/ps args are blind'
+  nul_argv_expected=agent
+else
+  nul_argv_expected=other
 fi
+[ "$(fm_agent_process_classify unrelated unrelated '' "$process_pid")" = "$nul_argv_expected" ] || fail 'NUL argv identity lost when names/ps args are blind'
 [ "$(fm_agent_process_classify "$native_name" '' "$native_args")" = agent ] || fail 'ps argv identity lost when NUL argv is absent'
 [ "$(fm_agent_process_classify "$native_name" '' '')" = other ] || fail 'bare interpreter falsely identified without either argv source'
 kill "$process_pid"
